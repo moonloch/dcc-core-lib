@@ -6,6 +6,7 @@ import {
   buildFormula,
   parseFormula,
   evaluateRoll,
+  evaluateRollAsync,
   createRoll,
   rollSimple,
   isNatural20,
@@ -213,6 +214,16 @@ describe("roll", () => {
       const result = evaluateRoll("1d20-1d6+2", {
         mode: "evaluate",
         roller: customRoller,
+      });
+
+      expect(result.natural).toBe(15);
+      expect(result.total).toBe(14); // 15 - 3 + 2
+    });
+
+    it("subtracts a subtracted additional die when evaluated async", async () => {
+      const rolls = [15, 3];
+      const result = await evaluateRollAsync("1d20-1d6+2", {
+        roller: () => Promise.resolve(rolls.shift() ?? 0),
       });
 
       expect(result.natural).toBe(15);

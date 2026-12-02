@@ -86,7 +86,7 @@ Cleaned/normalized formula
 
 ### DieSelection
 
-Defined in: [dice/roll.ts:555](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L555)
+Defined in: [dice/roll.ts:558](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L558)
 
 Result of die selection (pipeline phase 1): applies set-die and
 bump-die modifiers to a base die.
@@ -99,7 +99,7 @@ bump-die modifiers to a base die.
 die: `d${number}`;
 ```
 
-Defined in: [dice/roll.ts:556](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L556)
+Defined in: [dice/roll.ts:559](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L559)
 
 ##### supersededSetDies
 
@@ -107,7 +107,7 @@ Defined in: [dice/roll.ts:556](https://github.com/moonloch/dcc-core-lib/blob/mai
 supersededSetDies: readonly `d${number}`[];
 ```
 
-Defined in: [dice/roll.ts:559](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L559)
+Defined in: [dice/roll.ts:562](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L562)
 
 Set-die modifiers that were superseded by later set-die modifiers
  (and thus not applied). Stored for renderers.
@@ -575,7 +575,7 @@ Defined in: [dice/roll.ts:211](https://github.com/moonloch/dcc-core-lib/blob/mai
 function evaluateRoll(formula: string, options?: RollOptions): RollResult;
 ```
 
-Defined in: [dice/roll.ts:268](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L268)
+Defined in: [dice/roll.ts:271](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L271)
 
 Evaluate a roll formula (sync).
 
@@ -600,7 +600,7 @@ Roll result
 function evaluateRollAsync(formula: string, options: RollOptionsAsync): Promise<RollResult>;
 ```
 
-Defined in: [dice/roll.ts:338](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L338)
+Defined in: [dice/roll.ts:341](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L341)
 
 Evaluate a roll formula (async).
 
@@ -633,7 +633,7 @@ function createRoll(
 ): RollResult;
 ```
 
-Defined in: [dice/roll.ts:396](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L396)
+Defined in: [dice/roll.ts:399](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L399)
 
 Create a roll with legacy modifiers (LEGACY).
 
@@ -663,7 +663,7 @@ function rollSimple(
 ): RollResult;
 ```
 
-Defined in: [dice/roll.ts:420](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L420)
+Defined in: [dice/roll.ts:423](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L423)
 
 Roll a simple die (LEGACY).
 
@@ -691,7 +691,7 @@ Roll result
 function isNatural20(result: RollResult): boolean;
 ```
 
-Defined in: [dice/roll.ts:434](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L434)
+Defined in: [dice/roll.ts:437](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L437)
 
 Check if a roll is a natural 20 (or max on the die)
 
@@ -713,7 +713,7 @@ Check if a roll is a natural 20 (or max on the die)
 function isNatural1(result: RollResult): boolean;
 ```
 
-Defined in: [dice/roll.ts:445](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L445)
+Defined in: [dice/roll.ts:448](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L448)
 
 Check if a roll is a natural 1
 
@@ -735,7 +735,7 @@ Check if a roll is a natural 1
 function meetsFumbleRange(result: RollResult, fumbleRange?: number): boolean;
 ```
 
-Defined in: [dice/roll.ts:462](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L462)
+Defined in: [dice/roll.ts:465](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L465)
 
 Check if a roll falls inside a fumble range
 
@@ -766,7 +766,7 @@ True if the natural roll is within the fumble range
 function adjustThreatRange(threatRange: number, dieFaces: number): number;
 ```
 
-Defined in: [dice/roll.ts:483](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L483)
+Defined in: [dice/roll.ts:486](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L486)
 
 Adjust threat range for dice larger than d20
 
@@ -802,7 +802,7 @@ function meetsThreatRange(
 ): boolean;
 ```
 
-Defined in: [dice/roll.ts:512](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L512)
+Defined in: [dice/roll.ts:515](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L515)
 
 Check if a roll meets or exceeds a threat range
 
@@ -840,7 +840,7 @@ True if natural roll meets the (possibly adjusted) threat range
 function isAutoHit(result: RollResult): boolean;
 ```
 
-Defined in: [dice/roll.ts:538](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L538)
+Defined in: [dice/roll.ts:541](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L541)
 
 Check if a roll is an automatic hit (natural max on the die)
 
@@ -868,7 +868,7 @@ True if natural roll equals the die's maximum value
 function selectDie(baseDie: `d${number}`, modifiers: RollModifier[]): DieSelection;
 ```
 
-Defined in: [dice/roll.ts:569](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L569)
+Defined in: [dice/roll.ts:572](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L572)
 
 Phase 1 of the pipeline: determine the effective die.
 
@@ -895,7 +895,7 @@ Applies `set-die` modifiers (last wins) then `bump-die` modifiers
 function buildFormulaFromModifiers(die: `d${number}`, modifiers: RollModifier[]): string;
 ```
 
-Defined in: [dice/roll.ts:602](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L602)
+Defined in: [dice/roll.ts:605](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L605)
 
 Phase 2 of the pipeline: build the formula string from additive
 modifiers against a pre-selected die.
@@ -919,7 +919,7 @@ modifiers against a pre-selected die.
 function applyMultipliers(subtotal: number, modifiers: RollModifier[]): number;
 ```
 
-Defined in: [dice/roll.ts:634](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L634)
+Defined in: [dice/roll.ts:638](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L638)
 
 Phase 4 of the pipeline: apply multiplicative modifiers to a subtotal.
 Multiplicative modifiers compose by multiplication
@@ -948,7 +948,7 @@ function resolveThreatRange(
 ): number;
 ```
 
-Defined in: [dice/roll.ts:654](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L654)
+Defined in: [dice/roll.ts:658](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L658)
 
 Phase 5 of the pipeline: resolve effective threat range by summing
 `threat-shift` modifier amounts against a base threat range, then
@@ -976,7 +976,7 @@ The effective threat range to compare the natural roll against
 function markApplied(modifiers: RollModifier[]): RollModifier[];
 ```
 
-Defined in: [dice/roll.ts:678](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L678)
+Defined in: [dice/roll.ts:682](https://github.com/moonloch/dcc-core-lib/blob/main/src/dice/roll.ts#L682)
 
 Phase 6 of the pipeline: return a new modifier list with `applied`
 flags set on `add` and `add-dice` kinds.

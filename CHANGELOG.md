@@ -20,6 +20,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   range nor fires `onDisapprovalIncreased`. A natural inside the range is still
   an automatic failure. (foundryvtt-dcc/dcc#1001)
 
+### Fixed
+
+- **A subtracted extra die now subtracts.** `parseFormula` records the sign of
+  each die after the first (`ParsedDiceExpression.negative`), and
+  `evaluateRoll` / `evaluateRollAsync` subtract the negative ones. Before,
+  `1d20-1d4` added the d4 to the total.
+- **`add-dice` can subtract.** An `AddDiceModifier` whose `dice` starts with
+  `-` (e.g. `-1d4`) is written into the formula as-is by
+  `buildFormulaFromModifiers`, instead of as `+-1d4`. A skill item's penalty
+  die needs this. (foundryvtt-dcc/dcc#1153)
+
 ## [0.16.0] - 2026-10-15
 
 ### Changed

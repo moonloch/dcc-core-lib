@@ -14,6 +14,7 @@ import {
   meetsThreatRange,
   adjustThreatRange,
   isAutoHit,
+  buildFormulaFromModifiers,
 } from "./roll.js";
 import type { LegacyRollModifier } from "../types/dice.js";
 
@@ -202,6 +203,22 @@ describe("roll", () => {
       expect(result.total).toBe(18); // 15 + 3
     });
 
+    it("subtracts a subtracted additional die", () => {
+      let callCount = 0;
+      const customRoller = vi.fn().mockImplementation(() => {
+        callCount++;
+        return callCount === 1 ? 15 : 3;
+      });
+
+      const result = evaluateRoll("1d20-1d6+2", {
+        mode: "evaluate",
+        roller: customRoller,
+      });
+
+      expect(result.natural).toBe(15);
+      expect(result.total).toBe(14); // 15 - 3 + 2
+    });
+
     it("includes modifier breakdown", () => {
       const result = evaluateRoll("1d20+5");
       expect(result.modifiers).toHaveLength(1);
@@ -214,6 +231,20 @@ describe("roll", () => {
     it("defaults to formula mode", () => {
       const result = evaluateRoll("1d20+5");
       expect(result.total).toBeUndefined();
+    });
+  });
+
+  describe("buildFormulaFromModifiers", () => {
+    const origin = { category: "other" as const, id: "test" };
+
+    it("adds a bare add-dice expression and subtracts a signed one", () => {
+      expect(
+        buildFormulaFromModifiers("d20", [
+          { kind: "add-dice", dice: "1d6", origin },
+          { kind: "add-dice", dice: "-1d4", origin },
+          { kind: "add", value: 2, origin },
+        ])
+      ).toBe("1d20+1d6-1d4+2");
     });
   });
 

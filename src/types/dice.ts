@@ -151,7 +151,10 @@ export interface AddModifier {
  */
 export interface AddDiceModifier {
   kind: 'add-dice';
-  /** A bare dice expression, e.g. "1d3", "2d6". */
+  /**
+   * A dice expression, e.g. "1d3", "2d6". A leading "-" subtracts the
+   * dice instead (e.g. "-1d4").
+   */
   dice: string;
   origin: ModifierOrigin;
   /** Output-only: set by the evaluator. */
@@ -290,4 +293,10 @@ export interface ParsedDiceExpression {
 
   /** The original expression */
   original: string;
+
+  /**
+   * True when the expression is subtracted, e.g. the "1d4" in
+   * "1d20-1d4". Set by `parseFormula`; absent means added.
+   */
+  negative?: boolean;
 }

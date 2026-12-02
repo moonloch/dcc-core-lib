@@ -213,19 +213,22 @@ export function parseFormula(formula: string): ParsedFormula {
   const normalized = formula.replace(/\s+/g, "");
 
   // Find all dice expressions
-  const diceMatches = [...normalized.matchAll(/(\d+)d(\d+)/g)];
+  const diceMatches = [...normalized.matchAll(/(-?)(\d+)d(\d+)/g)];
   const allDice: ParsedDiceExpression[] = [];
 
   for (const match of diceMatches) {
-    const count = match[1];
-    const faces = match[2];
+    const sign = match[1];
+    const count = match[2];
+    const faces = match[3];
     if (count !== undefined && faces !== undefined) {
-      allDice.push({
+      const expression: ParsedDiceExpression = {
         count: parseInt(count, 10),
         faces: parseInt(faces, 10),
         suffix: "",
-        original: match[0],
-      });
+        original: `${count}d${faces}`,
+      };
+      if (sign === "-") expression.negative = true;
+      allDice.push(expression);
     }
   }
 
@@ -311,7 +314,7 @@ export function evaluateRoll(
     // Roll additional dice
     for (const addDice of parsed.additionalDice) {
       const addResult = rollDice(addDice.count, addDice.faces, options.roller);
-      total += addResult.total;
+      total += addDice.negative ? -addResult.total : addResult.total;
     }
 
     // Add modifiers
@@ -373,7 +376,7 @@ export async function evaluateRollAsync(
 
     for (const addDice of parsed.additionalDice) {
       const addResult = await rollDiceAsync(addDice.count, addDice.faces, options.roller);
-      total += addResult.total;
+      total += addDice.negative ? -addResult.total : addResult.total;
     }
 
     total += parsed.totalModifier;
@@ -605,10 +608,11 @@ export function buildFormulaFromModifiers(
 ): string {
   let formula = `1${die}`;
 
-  // Add-dice modifiers contribute "+NdM" to the formula
+  // Add-dice modifiers contribute "+NdM" (or "-NdM") to the formula
   for (const mod of modifiers) {
     if (mod.kind === 'add-dice') {
-      formula += `+${mod.dice}`;
+      const dice = mod.dice.trim();
+      formula += dice.startsWith('-') || dice.startsWith('+') ? dice : `+${dice}`;
     }
   }
 

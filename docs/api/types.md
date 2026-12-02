@@ -5222,9 +5222,10 @@ Defined in: [types/dice.ts:153](https://github.com/moonloch/dcc-core-lib/blob/ma
 dice: string;
 ```
 
-Defined in: [types/dice.ts:155](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L155)
+Defined in: [types/dice.ts:158](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L158)
 
-A bare dice expression, e.g. "1d3", "2d6".
+A dice expression, e.g. "1d3", "2d6". A leading "-" subtracts the
+dice instead (e.g. "-1d4").
 
 ##### origin
 
@@ -5232,7 +5233,7 @@ A bare dice expression, e.g. "1d3", "2d6".
 origin: ModifierOrigin;
 ```
 
-Defined in: [types/dice.ts:156](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L156)
+Defined in: [types/dice.ts:159](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L159)
 
 ##### applied?
 
@@ -5240,7 +5241,7 @@ Defined in: [types/dice.ts:156](https://github.com/moonloch/dcc-core-lib/blob/ma
 optional applied?: boolean;
 ```
 
-Defined in: [types/dice.ts:158](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L158)
+Defined in: [types/dice.ts:161](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L161)
 
 Output-only: set by the evaluator.
 
@@ -5248,7 +5249,7 @@ Output-only: set by the evaluator.
 
 ### SetDieModifier
 
-Defined in: [types/dice.ts:165](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L165)
+Defined in: [types/dice.ts:168](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L168)
 
 Replace the base die with a specific die. When multiple `set-die`
 modifiers are present, the LAST in list order wins.
@@ -5261,7 +5262,7 @@ modifiers are present, the LAST in list order wins.
 kind: "set-die";
 ```
 
-Defined in: [types/dice.ts:166](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L166)
+Defined in: [types/dice.ts:169](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L169)
 
 ##### die
 
@@ -5269,7 +5270,7 @@ Defined in: [types/dice.ts:166](https://github.com/moonloch/dcc-core-lib/blob/ma
 die: `d${number}`;
 ```
 
-Defined in: [types/dice.ts:167](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L167)
+Defined in: [types/dice.ts:170](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L170)
 
 ##### origin
 
@@ -5277,13 +5278,13 @@ Defined in: [types/dice.ts:167](https://github.com/moonloch/dcc-core-lib/blob/ma
 origin: ModifierOrigin;
 ```
 
-Defined in: [types/dice.ts:168](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L168)
+Defined in: [types/dice.ts:171](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L171)
 
 ***
 
 ### BumpDieModifier
 
-Defined in: [types/dice.ts:174](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L174)
+Defined in: [types/dice.ts:177](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L177)
 
 Shift the die up or down the DCC dice chain. Multiple bumps sum.
 
@@ -5295,7 +5296,7 @@ Shift the die up or down the DCC dice chain. Multiple bumps sum.
 kind: "bump-die";
 ```
 
-Defined in: [types/dice.ts:175](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L175)
+Defined in: [types/dice.ts:178](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L178)
 
 ##### steps
 
@@ -5303,7 +5304,7 @@ Defined in: [types/dice.ts:175](https://github.com/moonloch/dcc-core-lib/blob/ma
 steps: number;
 ```
 
-Defined in: [types/dice.ts:177](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L177)
+Defined in: [types/dice.ts:180](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L180)
 
 Positive bumps up the chain; negative bumps down.
 
@@ -5313,13 +5314,13 @@ Positive bumps up the chain; negative bumps down.
 origin: ModifierOrigin;
 ```
 
-Defined in: [types/dice.ts:178](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L178)
+Defined in: [types/dice.ts:181](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L181)
 
 ***
 
 ### MultiplyModifier
 
-Defined in: [types/dice.ts:186](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L186)
+Defined in: [types/dice.ts:189](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L189)
 
 Multiplicative factor applied after additive modifiers. Primarily
 used by damage rolls (e.g. spell-effect damage doubling, critical
@@ -5333,7 +5334,7 @@ multipliers).
 kind: "multiply";
 ```
 
-Defined in: [types/dice.ts:187](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L187)
+Defined in: [types/dice.ts:190](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L190)
 
 ##### factor
 
@@ -5341,7 +5342,7 @@ Defined in: [types/dice.ts:187](https://github.com/moonloch/dcc-core-lib/blob/ma
 factor: number;
 ```
 
-Defined in: [types/dice.ts:188](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L188)
+Defined in: [types/dice.ts:191](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L191)
 
 ##### origin
 
@@ -5349,13 +5350,13 @@ Defined in: [types/dice.ts:188](https://github.com/moonloch/dcc-core-lib/blob/ma
 origin: ModifierOrigin;
 ```
 
-Defined in: [types/dice.ts:189](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L189)
+Defined in: [types/dice.ts:192](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L192)
 
 ***
 
 ### ThreatShiftModifier
 
-Defined in: [types/dice.ts:196](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L196)
+Defined in: [types/dice.ts:199](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L199)
 
 Shift the effective threat range for critical detection.
 Positive `amount` widens (e.g. 19-20 → 18-20); negative narrows.
@@ -5368,7 +5369,7 @@ Positive `amount` widens (e.g. 19-20 → 18-20); negative narrows.
 kind: "threat-shift";
 ```
 
-Defined in: [types/dice.ts:197](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L197)
+Defined in: [types/dice.ts:200](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L200)
 
 ##### amount
 
@@ -5376,7 +5377,7 @@ Defined in: [types/dice.ts:197](https://github.com/moonloch/dcc-core-lib/blob/ma
 amount: number;
 ```
 
-Defined in: [types/dice.ts:198](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L198)
+Defined in: [types/dice.ts:201](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L201)
 
 ##### origin
 
@@ -5384,13 +5385,13 @@ Defined in: [types/dice.ts:198](https://github.com/moonloch/dcc-core-lib/blob/ma
 origin: ModifierOrigin;
 ```
 
-Defined in: [types/dice.ts:199](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L199)
+Defined in: [types/dice.ts:202](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L202)
 
 ***
 
 ### DisplayModifier
 
-Defined in: [types/dice.ts:207](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L207)
+Defined in: [types/dice.ts:210](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L210)
 
 Shown in the breakdown but NOT added to the total. Informational.
 Used for things like a 0-value Armor Check Penalty that players
@@ -5404,7 +5405,7 @@ still want to see.
 kind: "display";
 ```
 
-Defined in: [types/dice.ts:208](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L208)
+Defined in: [types/dice.ts:211](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L211)
 
 ##### value
 
@@ -5412,7 +5413,7 @@ Defined in: [types/dice.ts:208](https://github.com/moonloch/dcc-core-lib/blob/ma
 value: number;
 ```
 
-Defined in: [types/dice.ts:209](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L209)
+Defined in: [types/dice.ts:212](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L212)
 
 ##### origin
 
@@ -5420,13 +5421,13 @@ Defined in: [types/dice.ts:209](https://github.com/moonloch/dcc-core-lib/blob/ma
 origin: ModifierOrigin;
 ```
 
-Defined in: [types/dice.ts:210](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L210)
+Defined in: [types/dice.ts:213](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L213)
 
 ***
 
 ### LegacyRollModifier
 
-Defined in: [types/dice.ts:242](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L242)
+Defined in: [types/dice.ts:245](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L245)
 
 ---------------------------------------------------------------------
 Legacy modifier type
@@ -5448,7 +5449,7 @@ Do NOT use this type in new code — always reach for `RollModifier`.
 source: string;
 ```
 
-Defined in: [types/dice.ts:244](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L244)
+Defined in: [types/dice.ts:247](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L247)
 
 Source of the modifier (e.g., "strength", "luck", "situational")
 
@@ -5458,7 +5459,7 @@ Source of the modifier (e.g., "strength", "luck", "situational")
 value: number;
 ```
 
-Defined in: [types/dice.ts:247](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L247)
+Defined in: [types/dice.ts:250](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L250)
 
 The modifier value
 
@@ -5468,7 +5469,7 @@ The modifier value
 optional label?: string;
 ```
 
-Defined in: [types/dice.ts:250](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L250)
+Defined in: [types/dice.ts:253](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L253)
 
 Optional label for display
 
@@ -5476,7 +5477,7 @@ Optional label for display
 
 ### RollResult
 
-Defined in: [types/dice.ts:256](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L256)
+Defined in: [types/dice.ts:259](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L259)
 
 Result of a dice roll
 
@@ -5488,7 +5489,7 @@ Result of a dice roll
 formula: string;
 ```
 
-Defined in: [types/dice.ts:258](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L258)
+Defined in: [types/dice.ts:261](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L261)
 
 The complete formula (e.g., "1d20+5")
 
@@ -5498,7 +5499,7 @@ The complete formula (e.g., "1d20+5")
 modifiers: LegacyRollModifier[];
 ```
 
-Defined in: [types/dice.ts:263](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L263)
+Defined in: [types/dice.ts:266](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L266)
 
 Breakdown of all legacy-shape modifiers that contributed. Produced
  by evaluateRoll from the parsed formula for backward compatibility
@@ -5510,7 +5511,7 @@ Breakdown of all legacy-shape modifiers that contributed. Produced
 optional total?: number;
 ```
 
-Defined in: [types/dice.ts:266](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L266)
+Defined in: [types/dice.ts:269](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L269)
 
 The total result - only present if mode was 'evaluate'
 
@@ -5520,7 +5521,7 @@ The total result - only present if mode was 'evaluate'
 optional natural?: number;
 ```
 
-Defined in: [types/dice.ts:269](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L269)
+Defined in: [types/dice.ts:272](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L272)
 
 The natural die roll before modifiers - only present if mode was 'evaluate'
 
@@ -5530,7 +5531,7 @@ The natural die roll before modifiers - only present if mode was 'evaluate'
 die: `d${number}`;
 ```
 
-Defined in: [types/dice.ts:272](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L272)
+Defined in: [types/dice.ts:275](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L275)
 
 The die used for the roll (e.g., "d20")
 
@@ -5540,7 +5541,7 @@ The die used for the roll (e.g., "d20")
 diceCount: number;
 ```
 
-Defined in: [types/dice.ts:275](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L275)
+Defined in: [types/dice.ts:278](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L278)
 
 Number of dice rolled
 
@@ -5548,7 +5549,7 @@ Number of dice rolled
 
 ### ParsedDiceExpression
 
-Defined in: [types/dice.ts:281](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L281)
+Defined in: [types/dice.ts:284](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L284)
 
 A parsed dice expression
 
@@ -5560,7 +5561,7 @@ A parsed dice expression
 count: number;
 ```
 
-Defined in: [types/dice.ts:283](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L283)
+Defined in: [types/dice.ts:286](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L286)
 
 Number of dice (e.g., 2 in "2d20")
 
@@ -5570,7 +5571,7 @@ Number of dice (e.g., 2 in "2d20")
 faces: number;
 ```
 
-Defined in: [types/dice.ts:286](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L286)
+Defined in: [types/dice.ts:289](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L289)
 
 Faces on each die (e.g., 20 in "2d20")
 
@@ -5580,7 +5581,7 @@ Faces on each die (e.g., 20 in "2d20")
 suffix: string;
 ```
 
-Defined in: [types/dice.ts:289](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L289)
+Defined in: [types/dice.ts:292](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L292)
 
 Any suffix after the dice (e.g., "+5" in "1d20+5")
 
@@ -5590,9 +5591,20 @@ Any suffix after the dice (e.g., "+5" in "1d20+5")
 original: string;
 ```
 
-Defined in: [types/dice.ts:292](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L292)
+Defined in: [types/dice.ts:295](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L295)
 
 The original expression
+
+##### negative?
+
+```ts
+optional negative?: boolean;
+```
+
+Defined in: [types/dice.ts:301](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L301)
+
+True when the expression is subtracted, e.g. the "1d4" in
+"1d20-1d4". Set by `parseFormula`; absent means added.
 
 ***
 
@@ -10752,7 +10764,7 @@ type RollModifier =
   | DisplayModifier;
 ```
 
-Defined in: [types/dice.ts:220](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L220)
+Defined in: [types/dice.ts:223](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/dice.ts#L223)
 
 The tagged-union RollModifier. Every roll modification is one of
 these variants; the evaluator dispatches on `kind`.

@@ -103,7 +103,7 @@ export interface AddModifier {
 /** Add a dice expression to the formula (e.g. Mighty Deed +1d3). */
 export interface AddDiceModifier {
   kind: 'add-dice'
-  dice: string                 // "1d3", "2d6", must match /^\d+d\d+$/
+  dice: string                 // "1d3", "2d6"; a leading "-" subtracts ("-1d4")
   origin: ModifierOrigin
   applied?: boolean
 }
@@ -224,7 +224,8 @@ input list unless otherwise noted.
 
 2. FORMULA CONSTRUCTION
    a. Start the formula with "1d<selected-die>".
-   b. Append each `add-dice` modifier as "+<dice>".
+   b. Append each `add-dice` modifier as "+<dice>", or as written when
+      it starts with "-" (a subtracted die).
    c. Sum all `add` modifier values into a single trailing numeric
       modifier. (For display purposes, the breakdown retains individual
       modifiers; the formula string collapses them.)

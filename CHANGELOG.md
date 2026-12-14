@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.17.0] - 2026-12-14
+
 ### Added
 
 - **Spellburn can draw from any ability, for homebrew and module classes.**
@@ -14,8 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `recoverSpellburn`, `fullyRecoverSpellburn`, `getSpellburnDamage`,
   `hasSpellburnDamage` and `createEmptySpellburn` take an optional list of
   burnable abilities, defaulting to the new `DEFAULT_SPELLBURN_ABILITIES`
-  (Strength, Agility, Stamina). New `DCC_ABILITY_IDS` lists every ability ID. `validateSpellburn` rejects a burn on an
-  ability outside the list. `totalSpellburn` and `applySpellburn` work on
+  (Strength, Agility, Stamina). New `DCC_ABILITY_IDS` lists every ability
+  ID. `validateSpellburn` rejects a burn on an ability outside the list. `totalSpellburn` and `applySpellburn` work on
   whatever abilities the commitment names, so `castSpell`,
   `calculateSpellCheck` and `invokePatron` count a burn from any ability.
   (foundryvtt-dcc/dcc#1187)

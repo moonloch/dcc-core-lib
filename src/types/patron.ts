@@ -9,6 +9,7 @@
  */
 
 import type { SimpleTable, TieredTable } from "../tables/types.js";
+import type { SpellburnCommitment } from "./spells.js";
 
 // =============================================================================
 // Patron Definition (External Data)
@@ -126,11 +127,7 @@ export interface InvokePatronInput {
   luckModifier?: number;
 
   /** Spellburn commitment */
-  spellburn?: {
-    str: number;
-    agl: number;
-    sta: number;
-  };
+  spellburn?: SpellburnCommitment;
 
   /** Additional situational modifiers */
   situationalModifiers?: {

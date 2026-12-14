@@ -473,32 +473,45 @@ export function createEmptySpellbook(): Spellbook {
 // =============================================================================
 
 /**
- * Spellburn commitment for a spell check (wizard/elf only)
- * Points are temporarily burned from physical abilities.
+ * The abilities a standard spellburn draws from: Strength, Agility and
+ * Stamina. Callers whose class burns other abilities pass their own list
+ * to the spellburn helpers instead.
  */
-export interface SpellburnCommitment {
-  /** Points burned from Strength */
-  str: number;
+export const DEFAULT_SPELLBURN_ABILITIES: readonly DCCAbilityId[] = ["str", "agl", "sta"];
 
-  /** Points burned from Agility */
-  agl: number;
+/**
+ * Spellburn commitment for a spell check: points burned per ability.
+ *
+ * An ability that is absent burns nothing. A standard commitment carries
+ * `str`, `agl` and `sta` (see `DEFAULT_SPELLBURN_ABILITIES`); a homebrew or
+ * module class may burn any other ability.
+ */
+export type SpellburnCommitment = Partial<Record<DCCAbilityId, number>>;
 
-  /** Points burned from Stamina */
-  sta: number;
+/**
+ * Create an empty spellburn commitment: 0 for each burnable ability.
+ *
+ * @param burnable - Abilities to include. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
+ */
+export function createEmptySpellburn(
+  burnable: readonly DCCAbilityId[] = DEFAULT_SPELLBURN_ABILITIES
+): SpellburnCommitment {
+  const commitment: SpellburnCommitment = {};
+  for (const ability of burnable) {
+    commitment[ability] = 0;
+  }
+  return commitment;
 }
 
 /**
- * Create an empty spellburn commitment
- */
-export function createEmptySpellburn(): SpellburnCommitment {
-  return { str: 0, agl: 0, sta: 0 };
-}
-
-/**
- * Calculate total spellburn points
+ * Calculate total spellburn points across every ability in the commitment.
  */
 export function totalSpellburn(commitment: SpellburnCommitment): number {
-  return commitment.str + commitment.agl + commitment.sta;
+  let total = 0;
+  for (const points of Object.values(commitment)) {
+    total += points;
+  }
+  return total;
 }
 
 // =============================================================================

@@ -15,7 +15,9 @@ import {
   getMaxSpellburn,
   getTotalMaxSpellburn,
   applySpellburn,
+  recoverSpellburn,
 } from "./spellburn.js";
+import { totalSpellburn } from "../types/spells.js";
 
 /** Build a full AbilityScores record with the three physical scores set. */
 function abilities(str: number, agl: number, sta: number): AbilityScores {
@@ -87,5 +89,43 @@ describe("applySpellburn", () => {
     expect(after.str.current).toBe(12);
     expect(after.agl.current).toBe(12);
     expect(after.per.current).toBe(10);
+  });
+});
+
+describe("per-class burnable abilities", () => {
+  it("rejects burning an ability outside the default Str/Agl/Sta", () => {
+    const result = validateSpellburn(abilities(12, 12, 12), { per: 2 });
+    expect(result.valid).toBe(false);
+  });
+
+  it("accepts burning an ability the caller lists as burnable", () => {
+    const result = validateSpellburn(abilities(12, 12, 12), { per: 2 }, ["per", "lck"]);
+    expect(result.valid).toBe(true);
+  });
+
+  it("rejects a default ability the caller's list leaves out", () => {
+    const result = validateSpellburn(abilities(12, 12, 12), { str: 1 }, ["per"]);
+    expect(result.valid).toBe(false);
+  });
+
+  it("reports max burn for the listed abilities only", () => {
+    expect(getMaxSpellburn(abilities(12, 8, 3), ["per", "lck"])).toEqual({ per: 10, lck: 10 });
+    expect(getTotalMaxSpellburn(abilities(12, 8, 3), ["sta", "lck"])).toBe(13);
+  });
+
+  it("totals and applies a burn on any ability", () => {
+    const commitment = { per: 2, lck: 3 };
+    expect(totalSpellburn(commitment)).toBe(5);
+    const after = applySpellburn(abilities(12, 12, 12), commitment);
+    expect(after.per.current).toBe(8);
+    expect(after.lck.current).toBe(7);
+    expect(after.str.current).toBe(12);
+  });
+
+  it("recovers only the listed abilities", () => {
+    const burned = applySpellburn(abilities(12, 12, 12), { str: 2, per: 2 });
+    const after = recoverSpellburn(burned, 1, ["per"]);
+    expect(after.per.current).toBe(9);
+    expect(after.str.current).toBe(10);
   });
 });

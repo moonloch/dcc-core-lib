@@ -45,7 +45,7 @@ Is this potentially fatal?
 
 ### PatronSpellGrant
 
-Defined in: [types/patron.ts:21](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L21)
+Defined in: [types/patron.ts:22](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L22)
 
 A patron spell granted to bound wizards/elves.
 These are spells unique to a patron that aren't in the standard spell list.
@@ -58,7 +58,7 @@ These are spells unique to a patron that aren't in the standard spell list.
 spellId: string;
 ```
 
-Defined in: [types/patron.ts:23](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L23)
+Defined in: [types/patron.ts:24](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L24)
 
 Spell ID reference
 
@@ -68,7 +68,7 @@ Spell ID reference
 minLevel: number;
 ```
 
-Defined in: [types/patron.ts:26](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L26)
+Defined in: [types/patron.ts:27](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L27)
 
 Minimum level to learn this patron spell
 
@@ -78,7 +78,7 @@ Minimum level to learn this patron spell
 optional description?: string;
 ```
 
-Defined in: [types/patron.ts:29](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L29)
+Defined in: [types/patron.ts:30](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L30)
 
 Description of how/when this spell is granted
 
@@ -86,7 +86,7 @@ Description of how/when this spell is granted
 
 ### PatronDefinition
 
-Defined in: [types/patron.ts:36](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L36)
+Defined in: [types/patron.ts:37](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L37)
 
 Patron definition loaded from external JSON.
 Each patron has unique invoke results, taint, and granted spells.
@@ -99,7 +99,7 @@ Each patron has unique invoke results, taint, and granted spells.
 id: string;
 ```
 
-Defined in: [types/patron.ts:38](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L38)
+Defined in: [types/patron.ts:39](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L39)
 
 Unique identifier (e.g., "bobugbubilz", "the-king-of-elfland")
 
@@ -109,7 +109,7 @@ Unique identifier (e.g., "bobugbubilz", "the-king-of-elfland")
 name: string;
 ```
 
-Defined in: [types/patron.ts:41](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L41)
+Defined in: [types/patron.ts:42](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L42)
 
 Display name
 
@@ -119,7 +119,7 @@ Display name
 optional description?: string;
 ```
 
-Defined in: [types/patron.ts:44](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L44)
+Defined in: [types/patron.ts:45](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L45)
 
 Full description of the patron
 
@@ -129,7 +129,7 @@ Full description of the patron
 optional domain?: string;
 ```
 
-Defined in: [types/patron.ts:47](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L47)
+Defined in: [types/patron.ts:48](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L48)
 
 Domain or sphere of influence (e.g., "demons", "nature", "chaos")
 
@@ -139,7 +139,7 @@ Domain or sphere of influence (e.g., "demons", "nature", "chaos")
 optional alignment?: "lawful" | "neutral" | "chaotic";
 ```
 
-Defined in: [types/patron.ts:50](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L50)
+Defined in: [types/patron.ts:51](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L51)
 
 Typical alignment of patron (informational)
 
@@ -149,7 +149,7 @@ Typical alignment of patron (informational)
 optional source?: string;
 ```
 
-Defined in: [types/patron.ts:53](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L53)
+Defined in: [types/patron.ts:54](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L54)
 
 Source reference (e.g., "DCC Core Rules p.321")
 
@@ -159,7 +159,7 @@ Source reference (e.g., "DCC Core Rules p.321")
 invokeTableId: string;
 ```
 
-Defined in: [types/patron.ts:59](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L59)
+Defined in: [types/patron.ts:60](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L60)
 
 Invoke Patron result table ID.
 References a TieredTable with results for different check totals.
@@ -170,7 +170,7 @@ References a TieredTable with results for different check totals.
 taintTableId: string;
 ```
 
-Defined in: [types/patron.ts:65](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L65)
+Defined in: [types/patron.ts:66](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L66)
 
 Patron taint table ID.
 References a SimpleTable rolled on fumbles or certain spell results.
@@ -181,7 +181,7 @@ References a SimpleTable rolled on fumbles or certain spell results.
 grantedSpells: PatronSpellGrant[];
 ```
 
-Defined in: [types/patron.ts:71](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L71)
+Defined in: [types/patron.ts:72](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L72)
 
 Spells granted by this patron.
 These become available when the bond is formed.
@@ -192,7 +192,7 @@ These become available when the bond is formed.
 optional bondRequirements?: string;
 ```
 
-Defined in: [types/patron.ts:76](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L76)
+Defined in: [types/patron.ts:77](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L77)
 
 Special requirements for bonding with this patron.
 
@@ -200,7 +200,7 @@ Special requirements for bonding with this patron.
 
 ### PatronBond
 
-Defined in: [types/patron.ts:87](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L87)
+Defined in: [types/patron.ts:88](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L88)
 
 Record of the bond between character and patron.
 Stored in character's class state.
@@ -213,7 +213,7 @@ Stored in character's class state.
 patronId: string;
 ```
 
-Defined in: [types/patron.ts:89](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L89)
+Defined in: [types/patron.ts:90](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L90)
 
 Patron ID
 
@@ -223,7 +223,7 @@ Patron ID
 bondedAt: string;
 ```
 
-Defined in: [types/patron.ts:92](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L92)
+Defined in: [types/patron.ts:93](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L93)
 
 When the bond was formed (ISO date string)
 
@@ -233,7 +233,7 @@ When the bond was formed (ISO date string)
 optional bondStrength?: "normal" | "weak" | "strong";
 ```
 
-Defined in: [types/patron.ts:95](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L95)
+Defined in: [types/patron.ts:96](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L96)
 
 Current bond strength (optional, for systems that track this)
 
@@ -243,7 +243,7 @@ Current bond strength (optional, for systems that track this)
 taintCount: number;
 ```
 
-Defined in: [types/patron.ts:98](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L98)
+Defined in: [types/patron.ts:99](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L99)
 
 Accumulated taint count (for tracking how much taint received)
 
@@ -253,7 +253,7 @@ Accumulated taint count (for tracking how much taint received)
 optional notes?: string;
 ```
 
-Defined in: [types/patron.ts:101](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L101)
+Defined in: [types/patron.ts:102](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L102)
 
 Notes about the bond relationship
 
@@ -261,7 +261,7 @@ Notes about the bond relationship
 
 ### InvokePatronInput
 
-Defined in: [types/patron.ts:112](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L112)
+Defined in: [types/patron.ts:113](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L113)
 
 Input for invoking a patron.
 This is used when a wizard/elf casts Invoke Patron spell.
@@ -274,7 +274,7 @@ This is used when a wizard/elf casts Invoke Patron spell.
 patronId: string;
 ```
 
-Defined in: [types/patron.ts:114](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L114)
+Defined in: [types/patron.ts:115](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L115)
 
 The patron being invoked
 
@@ -284,7 +284,7 @@ The patron being invoked
 casterLevel: number;
 ```
 
-Defined in: [types/patron.ts:117](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L117)
+Defined in: [types/patron.ts:118](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L118)
 
 Caster level
 
@@ -294,7 +294,7 @@ Caster level
 abilityModifier: number;
 ```
 
-Defined in: [types/patron.ts:120](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L120)
+Defined in: [types/patron.ts:121](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L121)
 
 Spell check ability modifier (Intelligence for wizard/elf)
 
@@ -304,7 +304,7 @@ Spell check ability modifier (Intelligence for wizard/elf)
 optional luckBurn?: number;
 ```
 
-Defined in: [types/patron.ts:123](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L123)
+Defined in: [types/patron.ts:124](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L124)
 
 Luck to burn on this check
 
@@ -314,41 +314,19 @@ Luck to burn on this check
 optional luckModifier?: number;
 ```
 
-Defined in: [types/patron.ts:126](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L126)
+Defined in: [types/patron.ts:127](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L127)
 
 Luck modifier (from current luck score)
 
 ##### spellburn?
 
 ```ts
-optional spellburn?: {
-  str: number;
-  agl: number;
-  sta: number;
-};
+optional spellburn?: Partial<Record<DCCAbilityId, number>>;
 ```
 
-Defined in: [types/patron.ts:129](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L129)
+Defined in: [types/patron.ts:130](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L130)
 
 Spellburn commitment
-
-###### str
-
-```ts
-str: number;
-```
-
-###### agl
-
-```ts
-agl: number;
-```
-
-###### sta
-
-```ts
-sta: number;
-```
 
 ##### situationalModifiers?
 
@@ -359,7 +337,7 @@ optional situationalModifiers?: {
 }[];
 ```
 
-Defined in: [types/patron.ts:136](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L136)
+Defined in: [types/patron.ts:133](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L133)
 
 Additional situational modifiers
 
@@ -381,7 +359,7 @@ value: number;
 optional invokeTable?: TieredTable;
 ```
 
-Defined in: [types/patron.ts:142](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L142)
+Defined in: [types/patron.ts:139](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L139)
 
 Pre-loaded invoke patron table
 
@@ -391,7 +369,7 @@ Pre-loaded invoke patron table
 optional taintTable?: SimpleTable;
 ```
 
-Defined in: [types/patron.ts:145](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L145)
+Defined in: [types/patron.ts:142](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L142)
 
 Pre-loaded taint table (for fumbles)
 
@@ -399,7 +377,7 @@ Pre-loaded taint table (for fumbles)
 
 ### InvokePatronResult
 
-Defined in: [types/patron.ts:151](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L151)
+Defined in: [types/patron.ts:148](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L148)
 
 Result of invoking a patron.
 
@@ -411,7 +389,7 @@ Result of invoking a patron.
 patronId: string;
 ```
 
-Defined in: [types/patron.ts:153](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L153)
+Defined in: [types/patron.ts:150](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L150)
 
 The patron that was invoked
 
@@ -421,7 +399,7 @@ The patron that was invoked
 natural: number;
 ```
 
-Defined in: [types/patron.ts:156](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L156)
+Defined in: [types/patron.ts:153](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L153)
 
 Natural die result (d20)
 
@@ -431,7 +409,7 @@ Natural die result (d20)
 total: number;
 ```
 
-Defined in: [types/patron.ts:159](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L159)
+Defined in: [types/patron.ts:156](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L156)
 
 Total check result (after all modifiers)
 
@@ -441,7 +419,7 @@ Total check result (after all modifiers)
 formula: string;
 ```
 
-Defined in: [types/patron.ts:162](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L162)
+Defined in: [types/patron.ts:159](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L159)
 
 Formula used for display
 
@@ -451,7 +429,7 @@ Formula used for display
 critical: boolean;
 ```
 
-Defined in: [types/patron.ts:165](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L165)
+Defined in: [types/patron.ts:162](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L162)
 
 Was this a critical (natural 20)?
 
@@ -461,7 +439,7 @@ Was this a critical (natural 20)?
 fumble: boolean;
 ```
 
-Defined in: [types/patron.ts:168](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L168)
+Defined in: [types/patron.ts:165](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L165)
 
 Was this a fumble (natural 1)?
 
@@ -471,7 +449,7 @@ Was this a fumble (natural 1)?
 optional tier?: string;
 ```
 
-Defined in: [types/patron.ts:171](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L171)
+Defined in: [types/patron.ts:168](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L168)
 
 Result tier from the invoke table
 
@@ -481,7 +459,7 @@ Result tier from the invoke table
 optional resultText?: string;
 ```
 
-Defined in: [types/patron.ts:174](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L174)
+Defined in: [types/patron.ts:171](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L171)
 
 Result text describing the patron's aid
 
@@ -491,7 +469,7 @@ Result text describing the patron's aid
 success: boolean;
 ```
 
-Defined in: [types/patron.ts:177](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L177)
+Defined in: [types/patron.ts:174](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L174)
 
 Did the invocation succeed (patron answered)?
 
@@ -501,7 +479,7 @@ Did the invocation succeed (patron answered)?
 taintIncurred: boolean;
 ```
 
-Defined in: [types/patron.ts:180](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L180)
+Defined in: [types/patron.ts:177](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L177)
 
 Was patron taint incurred?
 
@@ -511,7 +489,7 @@ Was patron taint incurred?
 optional taintDescription?: string;
 ```
 
-Defined in: [types/patron.ts:183](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L183)
+Defined in: [types/patron.ts:180](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L180)
 
 Taint description if incurred
 
@@ -521,7 +499,7 @@ Taint description if incurred
 spellLost: boolean;
 ```
 
-Defined in: [types/patron.ts:186](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L186)
+Defined in: [types/patron.ts:183](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L183)
 
 Is the spell lost for the day?
 
@@ -534,7 +512,7 @@ modifiers: {
 }[];
 ```
 
-Defined in: [types/patron.ts:189](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L189)
+Defined in: [types/patron.ts:186](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L186)
 
 All modifiers that were applied
 
@@ -554,7 +532,7 @@ value: number;
 
 ### PatronEvents
 
-Defined in: [types/patron.ts:202](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L202)
+Defined in: [types/patron.ts:199](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L199)
 
 Event callbacks for patron system.
 
@@ -566,7 +544,7 @@ Event callbacks for patron system.
 optional onInvokeStart?: (input: InvokePatronInput) => void;
 ```
 
-Defined in: [types/patron.ts:204](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L204)
+Defined in: [types/patron.ts:201](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L201)
 
 Called when Invoke Patron starts
 
@@ -586,7 +564,7 @@ Called when Invoke Patron starts
 optional onInvokeComplete?: (result: InvokePatronResult) => void;
 ```
 
-Defined in: [types/patron.ts:207](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L207)
+Defined in: [types/patron.ts:204](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L204)
 
 Called when Invoke Patron completes
 
@@ -606,7 +584,7 @@ Called when Invoke Patron completes
 optional onPatronAnswers?: (result: InvokePatronResult) => void;
 ```
 
-Defined in: [types/patron.ts:210](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L210)
+Defined in: [types/patron.ts:207](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L207)
 
 Called when patron answers (success)
 
@@ -626,7 +604,7 @@ Called when patron answers (success)
 optional onPatronIgnores?: (result: InvokePatronResult) => void;
 ```
 
-Defined in: [types/patron.ts:213](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L213)
+Defined in: [types/patron.ts:210](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L210)
 
 Called when patron ignores (failure)
 
@@ -646,7 +624,7 @@ Called when patron ignores (failure)
 optional onTaintIncurred?: (patronId: string, description: string) => void;
 ```
 
-Defined in: [types/patron.ts:216](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L216)
+Defined in: [types/patron.ts:213](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L213)
 
 Called when patron taint is incurred
 
@@ -667,7 +645,7 @@ Called when patron taint is incurred
 optional onBondFormed?: (bond: PatronBond) => void;
 ```
 
-Defined in: [types/patron.ts:219](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L219)
+Defined in: [types/patron.ts:216](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L216)
 
 Called when bond is formed
 
@@ -685,7 +663,7 @@ Called when bond is formed
 
 ### PatronLookupOptions
 
-Defined in: [types/patron.ts:229](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L229)
+Defined in: [types/patron.ts:226](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L226)
 
 Options for filtering/searching patrons
 
@@ -697,7 +675,7 @@ Options for filtering/searching patrons
 optional alignment?: "lawful" | "neutral" | "chaotic";
 ```
 
-Defined in: [types/patron.ts:231](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L231)
+Defined in: [types/patron.ts:228](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L228)
 
 Filter by alignment
 
@@ -707,7 +685,7 @@ Filter by alignment
 optional domain?: string;
 ```
 
-Defined in: [types/patron.ts:234](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L234)
+Defined in: [types/patron.ts:231](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L231)
 
 Filter by domain
 
@@ -717,7 +695,7 @@ Filter by domain
 optional nameSearch?: string;
 ```
 
-Defined in: [types/patron.ts:237](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L237)
+Defined in: [types/patron.ts:234](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/patron.ts#L234)
 
 Search by name (partial match)
 

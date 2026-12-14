@@ -8488,50 +8488,9 @@ Maximum spells known per level (from class/level progression)
 
 ***
 
-### SpellburnCommitment
-
-Defined in: [types/spells.ts:479](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L479)
-
-Spellburn commitment for a spell check (wizard/elf only)
-Points are temporarily burned from physical abilities.
-
-#### Properties
-
-##### str
-
-```ts
-str: number;
-```
-
-Defined in: [types/spells.ts:481](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L481)
-
-Points burned from Strength
-
-##### agl
-
-```ts
-agl: number;
-```
-
-Defined in: [types/spells.ts:484](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L484)
-
-Points burned from Agility
-
-##### sta
-
-```ts
-sta: number;
-```
-
-Defined in: [types/spells.ts:487](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L487)
-
-Points burned from Stamina
-
-***
-
 ### CorruptionResult
 
-Defined in: [types/spells.ts:511](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L511)
+Defined in: [types/spells.ts:524](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L524)
 
 Result of rolling on the corruption table
 
@@ -8543,7 +8502,7 @@ Result of rolling on the corruption table
 roll: number;
 ```
 
-Defined in: [types/spells.ts:513](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L513)
+Defined in: [types/spells.ts:526](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L526)
 
 The die roll result
 
@@ -8553,7 +8512,7 @@ The die roll result
 description: string;
 ```
 
-Defined in: [types/spells.ts:516](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L516)
+Defined in: [types/spells.ts:529](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L529)
 
 Description of the corruption effect
 
@@ -8563,7 +8522,7 @@ Description of the corruption effect
 optional effect?: TableEffect;
 ```
 
-Defined in: [types/spells.ts:519](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L519)
+Defined in: [types/spells.ts:532](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L532)
 
 Structured effect data
 
@@ -8573,7 +8532,7 @@ Structured effect data
 permanent: boolean;
 ```
 
-Defined in: [types/spells.ts:522](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L522)
+Defined in: [types/spells.ts:535](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L535)
 
 Is this corruption permanent? (most are)
 
@@ -8583,7 +8542,7 @@ Is this corruption permanent? (most are)
 optional tier?: "minor" | "major" | "greater";
 ```
 
-Defined in: [types/spells.ts:525](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L525)
+Defined in: [types/spells.ts:538](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L538)
 
 Corruption tier (minor, major, greater)
 
@@ -8591,7 +8550,7 @@ Corruption tier (minor, major, greater)
 
 ### SpellFumbleResult
 
-Defined in: [types/spells.ts:543](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L543)
+Defined in: [types/spells.ts:556](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L556)
 
 Result of rolling on the spell fumble table.
 
@@ -8611,7 +8570,7 @@ read by orchestration) and was removed in 0.8.0.
 roll: number;
 ```
 
-Defined in: [types/spells.ts:545](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L545)
+Defined in: [types/spells.ts:558](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L558)
 
 The die roll result
 
@@ -8621,7 +8580,7 @@ The die roll result
 description: string;
 ```
 
-Defined in: [types/spells.ts:548](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L548)
+Defined in: [types/spells.ts:561](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L561)
 
 Description of the fumble effect
 
@@ -8631,7 +8590,7 @@ Description of the fumble effect
 optional effect?: TableEffect;
 ```
 
-Defined in: [types/spells.ts:551](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L551)
+Defined in: [types/spells.ts:564](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L564)
 
 Structured effect data
 
@@ -8641,7 +8600,7 @@ Structured effect data
 misfire: boolean;
 ```
 
-Defined in: [types/spells.ts:554](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L554)
+Defined in: [types/spells.ts:567](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L567)
 
 Did the spell misfire?
 
@@ -8651,7 +8610,7 @@ Did the spell misfire?
 corruption: boolean;
 ```
 
-Defined in: [types/spells.ts:557](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L557)
+Defined in: [types/spells.ts:570](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L570)
 
 Should roll on corruption table?
 
@@ -8659,7 +8618,7 @@ Should roll on corruption table?
 
 ### PatronTaintResult
 
-Defined in: [types/spells.ts:563](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L563)
+Defined in: [types/spells.ts:576](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L576)
 
 Result of rolling on the patron taint table
 
@@ -8671,7 +8630,7 @@ Result of rolling on the patron taint table
 roll: number;
 ```
 
-Defined in: [types/spells.ts:565](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L565)
+Defined in: [types/spells.ts:578](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L578)
 
 The die roll result
 
@@ -8681,7 +8640,7 @@ The die roll result
 patronId: string;
 ```
 
-Defined in: [types/spells.ts:568](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L568)
+Defined in: [types/spells.ts:581](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L581)
 
 Patron ID that caused the taint
 
@@ -8691,7 +8650,7 @@ Patron ID that caused the taint
 description: string;
 ```
 
-Defined in: [types/spells.ts:571](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L571)
+Defined in: [types/spells.ts:584](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L584)
 
 Description of the taint effect
 
@@ -8701,7 +8660,7 @@ Description of the taint effect
 optional effect?: TableEffect;
 ```
 
-Defined in: [types/spells.ts:574](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L574)
+Defined in: [types/spells.ts:587](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L587)
 
 Structured effect data
 
@@ -8709,7 +8668,7 @@ Structured effect data
 
 ### SpellCastInput
 
-Defined in: [types/spells.ts:584](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L584)
+Defined in: [types/spells.ts:597](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L597)
 
 Input for casting a spell
 
@@ -8721,7 +8680,7 @@ Input for casting a spell
 spell: SpellDefinition;
 ```
 
-Defined in: [types/spells.ts:586](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L586)
+Defined in: [types/spells.ts:599](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L599)
 
 The spell being cast (definition)
 
@@ -8731,7 +8690,7 @@ The spell being cast (definition)
 optional spellbookEntry?: SpellbookEntry;
 ```
 
-Defined in: [types/spells.ts:603](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L603)
+Defined in: [types/spells.ts:616](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L616)
 
 The spellbook entry (character-specific data).
 
@@ -8753,7 +8712,7 @@ When omitted:
 casterProfile: CasterProfile;
 ```
 
-Defined in: [types/spells.ts:606](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L606)
+Defined in: [types/spells.ts:619](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L619)
 
 Caster's profile (determines mechanics)
 
@@ -8763,7 +8722,7 @@ Caster's profile (determines mechanics)
 casterLevel: number;
 ```
 
-Defined in: [types/spells.ts:609](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L609)
+Defined in: [types/spells.ts:622](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L622)
 
 Caster level
 
@@ -8773,7 +8732,7 @@ Caster level
 abilityScore: number;
 ```
 
-Defined in: [types/spells.ts:612](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L612)
+Defined in: [types/spells.ts:625](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L625)
 
 Spell check ability score (current value)
 
@@ -8783,7 +8742,7 @@ Spell check ability score (current value)
 abilityModifier: number;
 ```
 
-Defined in: [types/spells.ts:615](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L615)
+Defined in: [types/spells.ts:628](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L628)
 
 Ability modifier (pre-calculated)
 
@@ -8793,7 +8752,7 @@ Ability modifier (pre-calculated)
 optional luck?: number;
 ```
 
-Defined in: [types/spells.ts:618](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L618)
+Defined in: [types/spells.ts:631](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L631)
 
 Current luck score (for luck burn calculations)
 
@@ -8803,7 +8762,7 @@ Current luck score (for luck burn calculations)
 optional startingLuck?: number;
 ```
 
-Defined in: [types/spells.ts:621](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L621)
+Defined in: [types/spells.ts:634](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L634)
 
 Starting luck score (for birth augur effects)
 
@@ -8813,7 +8772,7 @@ Starting luck score (for birth augur effects)
 optional luckBurn?: number;
 ```
 
-Defined in: [types/spells.ts:624](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L624)
+Defined in: [types/spells.ts:637](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L637)
 
 Luck to burn on this check
 
@@ -8823,17 +8782,17 @@ Luck to burn on this check
 optional luckMultiplier?: number;
 ```
 
-Defined in: [types/spells.ts:627](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L627)
+Defined in: [types/spells.ts:640](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L640)
 
 Luck modifier multiplier from birth augur (default 1)
 
 ##### spellburn?
 
 ```ts
-optional spellburn?: SpellburnCommitment;
+optional spellburn?: Partial<Record<DCCAbilityId, number>>;
 ```
 
-Defined in: [types/spells.ts:630](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L630)
+Defined in: [types/spells.ts:643](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L643)
 
 Spellburn commitment (wizard/elf only)
 
@@ -8843,7 +8802,7 @@ Spellburn commitment (wizard/elf only)
 optional disapprovalRange?: number;
 ```
 
-Defined in: [types/spells.ts:633](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L633)
+Defined in: [types/spells.ts:646](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L646)
 
 Current disapproval range (cleric only, starts at 1)
 
@@ -8853,7 +8812,7 @@ Current disapproval range (cleric only, starts at 1)
 optional patron?: string;
 ```
 
-Defined in: [types/spells.ts:636](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L636)
+Defined in: [types/spells.ts:649](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L649)
 
 Patron ID (for patron taint acquisition)
 
@@ -8863,7 +8822,7 @@ Patron ID (for patron taint acquisition)
 optional patronTaintChance?: number;
 ```
 
-Defined in: [types/spells.ts:644](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L644)
+Defined in: [types/spells.ts:657](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L657)
 
 Current patron-taint chance as an integer percent (1-100).
 RAW (DCC core): every patron-based cast rolls d100 vs this value;
@@ -8876,7 +8835,7 @@ Defaults to 1 when omitted.
 optional isPatronSpell?: boolean;
 ```
 
-Defined in: [types/spells.ts:653](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L653)
+Defined in: [types/spells.ts:666](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L666)
 
 Caller override for "is this cast a patron-based spell?" When set, the
 lib honors it directly. When omitted, the lib falls back to
@@ -8890,7 +8849,7 @@ per-item flag should pass this explicitly.
 optional situationalModifiers?: LegacyRollModifier[];
 ```
 
-Defined in: [types/spells.ts:656](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L656)
+Defined in: [types/spells.ts:669](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L669)
 
 Situational modifiers to apply
 
@@ -8900,7 +8859,7 @@ Situational modifiers to apply
 optional actionDie?: `d${number}`;
 ```
 
-Defined in: [types/spells.ts:659](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L659)
+Defined in: [types/spells.ts:672](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L672)
 
 Action die override (if not d20)
 
@@ -8910,7 +8869,7 @@ Action die override (if not d20)
 optional resultTable?: TieredTable;
 ```
 
-Defined in: [types/spells.ts:662](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L662)
+Defined in: [types/spells.ts:675](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L675)
 
 Result table for spell effects (pre-loaded)
 
@@ -8920,7 +8879,7 @@ Result table for spell effects (pre-loaded)
 optional fumbleTable?: SimpleTable;
 ```
 
-Defined in: [types/spells.ts:665](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L665)
+Defined in: [types/spells.ts:678](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L678)
 
 Fumble table (pre-loaded)
 
@@ -8930,7 +8889,7 @@ Fumble table (pre-loaded)
 optional corruptionTable?: SimpleTable;
 ```
 
-Defined in: [types/spells.ts:668](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L668)
+Defined in: [types/spells.ts:681](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L681)
 
 Corruption table (pre-loaded)
 
@@ -8940,7 +8899,7 @@ Corruption table (pre-loaded)
 optional patronTaintTable?: SimpleTable;
 ```
 
-Defined in: [types/spells.ts:671](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L671)
+Defined in: [types/spells.ts:684](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L684)
 
 Patron taint table (pre-loaded, if applicable)
 
@@ -8948,7 +8907,7 @@ Patron taint table (pre-loaded, if applicable)
 
 ### SpellCastResult
 
-Defined in: [types/spells.ts:677](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L677)
+Defined in: [types/spells.ts:690](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L690)
 
 Result of casting a spell
 
@@ -8964,7 +8923,7 @@ Result of casting a spell
 spellId: string;
 ```
 
-Defined in: [types/spells.ts:679](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L679)
+Defined in: [types/spells.ts:692](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L692)
 
 The spell that was cast
 
@@ -8974,7 +8933,7 @@ The spell that was cast
 die: `d${number}`;
 ```
 
-Defined in: [types/spells.ts:682](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L682)
+Defined in: [types/spells.ts:695](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L695)
 
 Die used for the check
 
@@ -8984,7 +8943,7 @@ Die used for the check
 optional natural?: number;
 ```
 
-Defined in: [types/spells.ts:685](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L685)
+Defined in: [types/spells.ts:698](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L698)
 
 Natural die result (before modifiers)
 
@@ -8994,7 +8953,7 @@ Natural die result (before modifiers)
 optional total?: number;
 ```
 
-Defined in: [types/spells.ts:688](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L688)
+Defined in: [types/spells.ts:701](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L701)
 
 Total check result (after all modifiers)
 
@@ -9004,7 +8963,7 @@ Total check result (after all modifiers)
 formula: string;
 ```
 
-Defined in: [types/spells.ts:691](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L691)
+Defined in: [types/spells.ts:704](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L704)
 
 The formula used
 
@@ -9014,7 +8973,7 @@ The formula used
 modifiers: LegacyRollModifier[];
 ```
 
-Defined in: [types/spells.ts:694](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L694)
+Defined in: [types/spells.ts:707](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L707)
 
 All modifiers applied
 
@@ -9024,7 +8983,7 @@ All modifiers applied
 critical: boolean;
 ```
 
-Defined in: [types/spells.ts:697](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L697)
+Defined in: [types/spells.ts:710](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L710)
 
 Was this a critical (natural 20)?
 
@@ -9034,7 +8993,7 @@ Was this a critical (natural 20)?
 fumble: boolean;
 ```
 
-Defined in: [types/spells.ts:700](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L700)
+Defined in: [types/spells.ts:713](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L713)
 
 Was this a fumble (natural 1)?
 
@@ -9044,7 +9003,7 @@ Was this a fumble (natural 1)?
 disapprovalAutoFail: boolean;
 ```
 
-Defined in: [types/spells.ts:710](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L710)
+Defined in: [types/spells.ts:723](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L723)
 
 Did the natural roll land inside the caster's disapproval range
 (excluding the natural-1 fumble)? Per DCC RAW (core rulebook, cleric
@@ -9059,7 +9018,7 @@ with `usesDisapproval` when `disapprovalRange` was provided.
 optional tier?: ResultTier;
 ```
 
-Defined in: [types/spells.ts:713](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L713)
+Defined in: [types/spells.ts:726](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L726)
 
 Result tier (lost, failure, success levels)
 
@@ -9069,7 +9028,7 @@ Result tier (lost, failure, success levels)
 optional resultText?: string;
 ```
 
-Defined in: [types/spells.ts:716](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L716)
+Defined in: [types/spells.ts:729](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L729)
 
 Result text from table lookup
 
@@ -9079,7 +9038,7 @@ Result text from table lookup
 optional effect?: TableEffect;
 ```
 
-Defined in: [types/spells.ts:719](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L719)
+Defined in: [types/spells.ts:732](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L732)
 
 Structured effect from result
 
@@ -9089,7 +9048,7 @@ Structured effect from result
 spellLost: boolean;
 ```
 
-Defined in: [types/spells.ts:722](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L722)
+Defined in: [types/spells.ts:735](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L735)
 
 Was the spell lost for the day?
 
@@ -9099,7 +9058,7 @@ Was the spell lost for the day?
 corruptionTriggered: boolean;
 ```
 
-Defined in: [types/spells.ts:725](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L725)
+Defined in: [types/spells.ts:738](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L738)
 
 Was corruption triggered? (wizard/elf only)
 
@@ -9109,7 +9068,7 @@ Was corruption triggered? (wizard/elf only)
 optional corruptionResult?: CorruptionResult;
 ```
 
-Defined in: [types/spells.ts:728](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L728)
+Defined in: [types/spells.ts:741](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L741)
 
 Corruption result (if rolled, filled by corruption module)
 
@@ -9119,7 +9078,7 @@ Corruption result (if rolled, filled by corruption module)
 optional fumbleResult?: SpellFumbleResult;
 ```
 
-Defined in: [types/spells.ts:731](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L731)
+Defined in: [types/spells.ts:744](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L744)
 
 Fumble result (if applicable)
 
@@ -9129,7 +9088,7 @@ Fumble result (if applicable)
 patronTaintChecked: boolean;
 ```
 
-Defined in: [types/spells.ts:738](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L738)
+Defined in: [types/spells.ts:751](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L751)
 
 Did the per-cast creeping-chance patron-taint check fire this cast?
 True when `patron` is set AND `isPatronCast` returns true — regardless
@@ -9141,7 +9100,7 @@ of spell outcome (success, failure, fumble all still check).
 optional patronTaintRoll?: number;
 ```
 
-Defined in: [types/spells.ts:741](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L741)
+Defined in: [types/spells.ts:754](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L754)
 
 The d100 rolled for the creeping-chance check (only present when checked).
 
@@ -9151,7 +9110,7 @@ The d100 rolled for the creeping-chance check (only present when checked).
 patronTaintAcquired: boolean;
 ```
 
-Defined in: [types/spells.ts:749](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L749)
+Defined in: [types/spells.ts:762](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L762)
 
 Was patron taint acquired on this cast? True when either:
 1. Creeping-chance check hit (roll <= chance), OR
@@ -9164,7 +9123,7 @@ Was patron taint acquired on this cast? True when either:
 optional patronTaintSource?: "creeping-chance" | "result-table";
 ```
 
-Defined in: [types/spells.ts:752](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L752)
+Defined in: [types/spells.ts:765](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L765)
 
 Which trigger acquired the taint (only present when acquired).
 
@@ -9174,7 +9133,7 @@ Which trigger acquired the taint (only present when acquired).
 optional newPatronTaintChance?: number;
 ```
 
-Defined in: [types/spells.ts:758](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L758)
+Defined in: [types/spells.ts:771](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L771)
 
 Post-cast patron-taint chance. Only set when `patronTaintChecked`.
 RAW: resets to 1 on acquisition, else currentChance + 1.
@@ -9185,7 +9144,7 @@ RAW: resets to 1 on acquisition, else currentChance + 1.
 optional patronTaintResult?: PatronTaintResult;
 ```
 
-Defined in: [types/spells.ts:764](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L764)
+Defined in: [types/spells.ts:777](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L777)
 
 Patron-taint manifestation (only present when acquired AND a
 `patronTaintTable` was provided). Rolled via `rollPatronTaint`.
@@ -9196,7 +9155,7 @@ Patron-taint manifestation (only present when acquired AND a
 disapprovalIncrease: number;
 ```
 
-Defined in: [types/spells.ts:767](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L767)
+Defined in: [types/spells.ts:780](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L780)
 
 Disapproval increase amount (cleric)
 
@@ -9206,7 +9165,7 @@ Disapproval increase amount (cleric)
 optional newDisapprovalRange?: number;
 ```
 
-Defined in: [types/spells.ts:770](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L770)
+Defined in: [types/spells.ts:783](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L783)
 
 New disapproval range after this cast (cleric)
 
@@ -9216,17 +9175,17 @@ New disapproval range after this cast (cleric)
 optional mercurialEffect?: MercurialEffect;
 ```
 
-Defined in: [types/spells.ts:773](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L773)
+Defined in: [types/spells.ts:786](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L786)
 
 Mercurial effect that applied (if any)
 
 ##### spellburnApplied?
 
 ```ts
-optional spellburnApplied?: SpellburnCommitment;
+optional spellburnApplied?: Partial<Record<DCCAbilityId, number>>;
 ```
 
-Defined in: [types/spells.ts:776](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L776)
+Defined in: [types/spells.ts:789](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L789)
 
 Spellburn that was applied
 
@@ -9236,7 +9195,7 @@ Spellburn that was applied
 luckBurned: number;
 ```
 
-Defined in: [types/spells.ts:779](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L779)
+Defined in: [types/spells.ts:792](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L792)
 
 Luck points burned
 
@@ -9246,7 +9205,7 @@ Luck points burned
 optional manifestation?: string;
 ```
 
-Defined in: [types/spells.ts:782](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L782)
+Defined in: [types/spells.ts:795](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L795)
 
 Manifestation description (if rolled/provided)
 
@@ -9254,7 +9213,7 @@ Manifestation description (if rolled/provided)
 
 ### SpellEvents
 
-Defined in: [types/spells.ts:793](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L793)
+Defined in: [types/spells.ts:806](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L806)
 
 Event callbacks for spell casting
 Allows UI layer to react to spell events without coupling.
@@ -9267,7 +9226,7 @@ Allows UI layer to react to spell events without coupling.
 optional onSpellCheckStart?: (input: SpellCastInput) => void;
 ```
 
-Defined in: [types/spells.ts:795](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L795)
+Defined in: [types/spells.ts:808](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L808)
 
 Called when spell check starts
 
@@ -9287,7 +9246,7 @@ Called when spell check starts
 optional onSpellCheckComplete?: (result: SpellCastResult) => void;
 ```
 
-Defined in: [types/spells.ts:798](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L798)
+Defined in: [types/spells.ts:811](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L811)
 
 Called when spell check completes
 
@@ -9307,7 +9266,7 @@ Called when spell check completes
 optional onCritical?: (result: SpellCastResult) => void;
 ```
 
-Defined in: [types/spells.ts:801](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L801)
+Defined in: [types/spells.ts:814](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L814)
 
 Called on critical (natural 20)
 
@@ -9327,7 +9286,7 @@ Called on critical (natural 20)
 optional onFumble?: (result: SpellCastResult) => void;
 ```
 
-Defined in: [types/spells.ts:804](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L804)
+Defined in: [types/spells.ts:817](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L817)
 
 Called on fumble (natural 1)
 
@@ -9347,7 +9306,7 @@ Called on fumble (natural 1)
 optional onSpellLost?: (result: SpellCastResult) => void;
 ```
 
-Defined in: [types/spells.ts:807](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L807)
+Defined in: [types/spells.ts:820](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L820)
 
 Called when spell is lost
 
@@ -9367,7 +9326,7 @@ Called when spell is lost
 optional onCorruptionTriggered?: (result: SpellCastResult, corruption: CorruptionResult) => void;
 ```
 
-Defined in: [types/spells.ts:810](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L810)
+Defined in: [types/spells.ts:823](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L823)
 
 Called when corruption is triggered
 
@@ -9388,7 +9347,7 @@ Called when corruption is triggered
 optional onDisapprovalIncreased?: (result: SpellCastResult, newRange: number) => void;
 ```
 
-Defined in: [types/spells.ts:813](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L813)
+Defined in: [types/spells.ts:826](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L826)
 
 Called when disapproval range increases
 
@@ -9409,7 +9368,7 @@ Called when disapproval range increases
 optional onSpellburnApplied?: (burn: SpellburnCommitment) => void;
 ```
 
-Defined in: [types/spells.ts:816](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L816)
+Defined in: [types/spells.ts:829](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L829)
 
 Called when spellburn is applied
 
@@ -9429,7 +9388,7 @@ Called when spellburn is applied
 optional onMercurialEffect?: (effect: MercurialEffect, result: SpellCastResult) => void;
 ```
 
-Defined in: [types/spells.ts:819](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L819)
+Defined in: [types/spells.ts:832](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L832)
 
 Called when mercurial effect triggers
 
@@ -9450,7 +9409,7 @@ Called when mercurial effect triggers
 optional onPatronTaint?: (result: SpellCastResult, taint: PatronTaintResult) => void;
 ```
 
-Defined in: [types/spells.ts:822](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L822)
+Defined in: [types/spells.ts:835](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L835)
 
 Called when patron taint is triggered
 
@@ -9469,7 +9428,7 @@ Called when patron taint is triggered
 
 ### SpellLookupOptions
 
-Defined in: [types/spells.ts:832](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L832)
+Defined in: [types/spells.ts:845](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L845)
 
 Options for looking up spells
 
@@ -9481,7 +9440,7 @@ Options for looking up spells
 optional casterType?: CasterType;
 ```
 
-Defined in: [types/spells.ts:834](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L834)
+Defined in: [types/spells.ts:847](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L847)
 
 Filter by caster type
 
@@ -9491,7 +9450,7 @@ Filter by caster type
 optional level?: number;
 ```
 
-Defined in: [types/spells.ts:837](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L837)
+Defined in: [types/spells.ts:850](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L850)
 
 Filter by spell level
 
@@ -9501,7 +9460,7 @@ Filter by spell level
 optional tags?: string[];
 ```
 
-Defined in: [types/spells.ts:840](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L840)
+Defined in: [types/spells.ts:853](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L853)
 
 Filter by tags
 
@@ -9511,7 +9470,7 @@ Filter by tags
 optional nameSearch?: string;
 ```
 
-Defined in: [types/spells.ts:843](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L843)
+Defined in: [types/spells.ts:856](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L856)
 
 Search by name (partial match)
 
@@ -9519,7 +9478,7 @@ Search by name (partial match)
 
 ### SpellCheckOptions
 
-Defined in: [types/spells.ts:849](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L849)
+Defined in: [types/spells.ts:862](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L862)
 
 Options for rolling spell checks
 
@@ -9563,7 +9522,7 @@ Synchronous custom roller — used instead of built-in RNG when provided
 optional skipMercurial?: boolean;
 ```
 
-Defined in: [types/spells.ts:851](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L851)
+Defined in: [types/spells.ts:864](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L864)
 
 Skip mercurial magic application
 
@@ -9573,7 +9532,7 @@ Skip mercurial magic application
 optional skipCorruption?: boolean;
 ```
 
-Defined in: [types/spells.ts:854](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L854)
+Defined in: [types/spells.ts:867](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L867)
 
 Skip corruption rolling (even on trigger)
 
@@ -9583,7 +9542,7 @@ Skip corruption rolling (even on trigger)
 optional skipFumble?: boolean;
 ```
 
-Defined in: [types/spells.ts:857](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L857)
+Defined in: [types/spells.ts:870](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L870)
 
 Skip fumble table rolling
 
@@ -9593,7 +9552,7 @@ Skip fumble table rolling
 optional forceTier?: ResultTier;
 ```
 
-Defined in: [types/spells.ts:860](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L860)
+Defined in: [types/spells.ts:873](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L873)
 
 Force a specific tier result (for testing/GM override)
 
@@ -9603,7 +9562,7 @@ Force a specific tier result (for testing/GM override)
 optional forceNatural?: number;
 ```
 
-Defined in: [types/spells.ts:863](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L863)
+Defined in: [types/spells.ts:876](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L876)
 
 Override the natural die roll (for testing/GM override)
 
@@ -9613,7 +9572,7 @@ Override the natural die roll (for testing/GM override)
 optional profileOverride?: CasterProfile;
 ```
 
-Defined in: [types/spells.ts:887](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L887)
+Defined in: [types/spells.ts:900](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L900)
 
 Override the caster profile derived from `character.classInfo.classId`.
 
@@ -10921,6 +10880,22 @@ roll 4d20 ...") — but the discriminator leaves room for future specials.
 
 ***
 
+### SpellburnCommitment
+
+```ts
+type SpellburnCommitment = Partial<Record<DCCAbilityId, number>>;
+```
+
+Defined in: [types/spells.ts:489](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L489)
+
+Spellburn commitment for a spell check: points burned per ability.
+
+An ability that is absent burns nothing. A standard commitment carries
+`str`, `agl` and `sta` (see `DEFAULT_SPELLBURN_ABILITIES`); a homebrew or
+module class may burn any other ability.
+
+***
+
 ### DCCAbilityId
 
 ```ts
@@ -11240,6 +11215,20 @@ const CASTER_PROFILES: Record<CasterType, CasterProfile>;
 Defined in: [types/spells.ts:170](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L170)
 
 Standard caster profiles for DCC classes
+
+***
+
+### DEFAULT\_SPELLBURN\_ABILITIES
+
+```ts
+const DEFAULT_SPELLBURN_ABILITIES: readonly DCCAbilityId[];
+```
+
+Defined in: [types/spells.ts:480](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L480)
+
+The abilities a standard spellburn draws from: Strength, Agility and
+Stamina. Callers whose class burns other abilities pass their own list
+to the spellburn helpers instead.
 
 ***
 
@@ -11848,12 +11837,18 @@ Create an empty spellbook
 ### createEmptySpellburn()
 
 ```ts
-function createEmptySpellburn(): SpellburnCommitment;
+function createEmptySpellburn(burnable?: readonly DCCAbilityId[]): SpellburnCommitment;
 ```
 
-Defined in: [types/spells.ts:493](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L493)
+Defined in: [types/spells.ts:496](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L496)
 
-Create an empty spellburn commitment
+Create an empty spellburn commitment: 0 for each burnable ability.
+
+#### Parameters
+
+| Parameter | Type | Default value | Description |
+| ------ | ------ | ------ | ------ |
+| `burnable?` | readonly [`DCCAbilityId`](#dccabilityid)[] | `DEFAULT_SPELLBURN_ABILITIES` | Abilities to include. Defaults to `DEFAULT_SPELLBURN_ABILITIES`. |
 
 #### Returns
 
@@ -11867,9 +11862,9 @@ Create an empty spellburn commitment
 function totalSpellburn(commitment: SpellburnCommitment): number;
 ```
 
-Defined in: [types/spells.ts:500](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L500)
+Defined in: [types/spells.ts:509](https://github.com/moonloch/dcc-core-lib/blob/main/src/types/spells.ts#L509)
 
-Calculate total spellburn points
+Calculate total spellburn points across every ability in the commitment.
 
 #### Parameters
 

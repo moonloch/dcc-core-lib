@@ -2,14 +2,16 @@
  * Spellburn Module
  *
  * Pure functions for wizard/elf spellburn mechanics.
- * Spellburn allows casters to temporarily sacrifice physical ability
- * scores for bonuses to spell checks.
+ * Spellburn allows casters to temporarily sacrifice ability scores for
+ * bonuses to spell checks. Strength, Agility and Stamina by default; a
+ * homebrew or module class can pass its own list of burnable abilities.
  */
 
 import type { SpellburnCommitment } from "../types/spells.js";
 import type { AbilityScores, AbilityScore } from "../types/character.js";
 import type { DCCAbilityId } from "../types/system.js";
-import { totalSpellburn } from "../types/spells.js";
+import { DCC_ABILITIES } from "../types/system.js";
+import { DEFAULT_SPELLBURN_ABILITIES, totalSpellburn } from "../types/spells.js";
 
 // =============================================================================
 // Spellburn Validation
@@ -33,27 +35,30 @@ export interface SpellburnValidationResult {
  * Validate that a spellburn commitment is possible given current ability scores.
  *
  * Rules:
- * - Cannot burn more than the current score (a physical ability may be
- *   burned all the way to 0). Per DCC RAW this is permitted and is
- *   potentially lethal — e.g. burning Stamina to 0 kills the caster.
- * - Can only burn from STR, AGL, STA
+ * - Cannot burn more than the current score (an ability may be burned all
+ *   the way to 0). Per DCC RAW this is permitted and is potentially lethal:
+ *   burning Stamina to 0 kills the caster.
+ * - Can only burn from the caster's burnable abilities (Strength, Agility
+ *   and Stamina unless `burnable` says otherwise)
  * - Total burn must be positive to have any effect
+ *
+ * @param abilities - The caster's current ability scores
+ * @param commitment - Points to burn per ability
+ * @param burnable - Abilities this caster may burn. Defaults to
+ *   `DEFAULT_SPELLBURN_ABILITIES`.
  */
 export function validateSpellburn(
   abilities: AbilityScores,
-  commitment: SpellburnCommitment
+  commitment: SpellburnCommitment,
+  burnable: readonly DCCAbilityId[] = DEFAULT_SPELLBURN_ABILITIES
 ): SpellburnValidationResult {
   const errors: string[] = [];
   const warnings: string[] = [];
 
-  // Check each ability
-  const checks: { ability: DCCAbilityId; burn: number; name: string }[] = [
-    { ability: "str", burn: commitment.str, name: "Strength" },
-    { ability: "agl", burn: commitment.agl, name: "Agility" },
-    { ability: "sta", burn: commitment.sta, name: "Stamina" },
-  ];
+  for (const ability of committedAbilities(commitment)) {
+    const burn = commitment[ability] ?? 0;
+    const name = abilityName(ability);
 
-  for (const { ability, burn, name } of checks) {
     if (burn < 0) {
       errors.push(`Cannot burn negative ${name}`);
       continue;
@@ -63,8 +68,13 @@ export function validateSpellburn(
       continue;
     }
 
+    if (!burnable.includes(ability)) {
+      errors.push(`Cannot burn ${name}: not a spellburn ability for this caster`);
+      continue;
+    }
+
     const current = abilities[ability].current;
-    const maxBurn = current; // RAW: a physical ability may be burned to 0 (lethal)
+    const maxBurn = current; // RAW: an ability may be burned to 0 (lethal)
 
     if (burn > maxBurn) {
       errors.push(`Cannot burn ${String(burn)} ${name} (current: ${String(current)}, max burn: ${String(maxBurn)})`);
@@ -76,13 +86,6 @@ export function validateSpellburn(
     }
   }
 
-  // Check total
-  const total = totalSpellburn(commitment);
-  if (total === 0 && (commitment.str > 0 || commitment.agl > 0 || commitment.sta > 0)) {
-    // This shouldn't happen, but just in case
-    errors.push("Invalid spellburn commitment");
-  }
-
   return {
     valid: errors.length === 0,
     errors,
@@ -91,24 +94,33 @@ export function validateSpellburn(
 }
 
 /**
- * Get the maximum spellburn possible for each ability
+ * Get the maximum spellburn possible for each burnable ability
+ *
+ * @param burnable - Abilities to include. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
  */
-export function getMaxSpellburn(abilities: AbilityScores): SpellburnCommitment {
-  // RAW: a physical ability may be burned all the way to 0, so the maximum
-  // burn is the full current score (clamped at 0 to guard malformed input).
-  return {
-    str: Math.max(0, abilities.str.current),
-    agl: Math.max(0, abilities.agl.current),
-    sta: Math.max(0, abilities.sta.current),
-  };
+export function getMaxSpellburn(
+  abilities: AbilityScores,
+  burnable: readonly DCCAbilityId[] = DEFAULT_SPELLBURN_ABILITIES
+): SpellburnCommitment {
+  // RAW: an ability may be burned all the way to 0, so the maximum burn is
+  // the full current score (clamped at 0 to guard malformed input).
+  const max: SpellburnCommitment = {};
+  for (const ability of burnable) {
+    max[ability] = Math.max(0, abilities[ability].current);
+  }
+  return max;
 }
 
 /**
- * Get total maximum spellburn across all abilities
+ * Get total maximum spellburn across all burnable abilities
+ *
+ * @param burnable - Abilities to include. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
  */
-export function getTotalMaxSpellburn(abilities: AbilityScores): number {
-  const max = getMaxSpellburn(abilities);
-  return max.str + max.agl + max.sta;
+export function getTotalMaxSpellburn(
+  abilities: AbilityScores,
+  burnable: readonly DCCAbilityId[] = DEFAULT_SPELLBURN_ABILITIES
+): number {
+  return totalSpellburn(getMaxSpellburn(abilities, burnable));
 }
 
 // =============================================================================
@@ -117,7 +129,8 @@ export function getTotalMaxSpellburn(abilities: AbilityScores): number {
 
 /**
  * Apply spellburn to ability scores.
- * Returns new ability scores with reduced current values.
+ * Returns new ability scores with reduced current values for every ability
+ * in the commitment.
  *
  * Note: This function does NOT validate - call validateSpellburn first.
  */
@@ -125,14 +138,9 @@ export function applySpellburn(
   abilities: AbilityScores,
   commitment: SpellburnCommitment
 ): AbilityScores {
-  return {
-    str: applyBurnToAbility(abilities.str, commitment.str),
-    agl: applyBurnToAbility(abilities.agl, commitment.agl),
-    sta: applyBurnToAbility(abilities.sta, commitment.sta),
-    per: { ...abilities.per },
-    int: { ...abilities.int },
-    lck: { ...abilities.lck },
-  };
+  return mapAbilities(abilities, (ability, score) =>
+    applyBurnToAbility(score, commitment[ability] ?? 0)
+  );
 }
 
 /**
@@ -143,8 +151,8 @@ function applyBurnToAbility(ability: AbilityScore, burn: number): AbilityScore {
     return { ...ability };
   }
 
-  // RAW: spellburn may reduce a physical ability to 0 (lethal). Clamp at 0
-  // only to guard against a commitment larger than the current score.
+  // RAW: spellburn may reduce an ability to 0 (lethal). Clamp at 0 only to
+  // guard against a commitment larger than the current score.
   return {
     current: Math.max(0, ability.current - burn),
     max: ability.max,
@@ -158,19 +166,17 @@ function applyBurnToAbility(ability: AbilityScore, burn: number): AbilityScore {
 /**
  * Recover spellburn damage (1 point per day per ability).
  * Returns new ability scores with recovered values.
+ *
+ * @param burnable - Abilities to recover. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
  */
 export function recoverSpellburn(
   abilities: AbilityScores,
-  pointsPerAbility = 1
+  pointsPerAbility = 1,
+  burnable: readonly DCCAbilityId[] = DEFAULT_SPELLBURN_ABILITIES
 ): AbilityScores {
-  return {
-    str: recoverAbility(abilities.str, pointsPerAbility),
-    agl: recoverAbility(abilities.agl, pointsPerAbility),
-    sta: recoverAbility(abilities.sta, pointsPerAbility),
-    per: { ...abilities.per },
-    int: { ...abilities.int },
-    lck: { ...abilities.lck },
-  };
+  return mapAbilities(abilities, (ability, score) =>
+    burnable.includes(ability) ? recoverAbility(score, pointsPerAbility) : { ...score }
+  );
 }
 
 /**
@@ -189,37 +195,76 @@ function recoverAbility(ability: AbilityScore, points: number): AbilityScore {
 
 /**
  * Fully recover all spellburn damage.
- * Restores all physical abilities to their max values.
+ * Restores every burnable ability to its max value.
+ *
+ * @param burnable - Abilities to recover. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
  */
-export function fullyRecoverSpellburn(abilities: AbilityScores): AbilityScores {
-  return {
-    str: { current: abilities.str.max, max: abilities.str.max },
-    agl: { current: abilities.agl.max, max: abilities.agl.max },
-    sta: { current: abilities.sta.max, max: abilities.sta.max },
-    per: { ...abilities.per },
-    int: { ...abilities.int },
-    lck: { ...abilities.lck },
-  };
-}
-
-/**
- * Get the current spellburn damage (difference between max and current).
- */
-export function getSpellburnDamage(abilities: AbilityScores): SpellburnCommitment {
-  return {
-    str: Math.max(0, abilities.str.max - abilities.str.current),
-    agl: Math.max(0, abilities.agl.max - abilities.agl.current),
-    sta: Math.max(0, abilities.sta.max - abilities.sta.current),
-  };
-}
-
-/**
- * Check if any spellburn damage remains
- */
-export function hasSpellburnDamage(abilities: AbilityScores): boolean {
-  return (
-    abilities.str.current < abilities.str.max ||
-    abilities.agl.current < abilities.agl.max ||
-    abilities.sta.current < abilities.sta.max
+export function fullyRecoverSpellburn(
+  abilities: AbilityScores,
+  burnable: readonly DCCAbilityId[] = DEFAULT_SPELLBURN_ABILITIES
+): AbilityScores {
+  return mapAbilities(abilities, (ability, score) =>
+    burnable.includes(ability) ? { current: score.max, max: score.max } : { ...score }
   );
+}
+
+/**
+ * Get the current spellburn damage (difference between max and current)
+ * for each burnable ability.
+ *
+ * @param burnable - Abilities to include. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
+ */
+export function getSpellburnDamage(
+  abilities: AbilityScores,
+  burnable: readonly DCCAbilityId[] = DEFAULT_SPELLBURN_ABILITIES
+): SpellburnCommitment {
+  const damage: SpellburnCommitment = {};
+  for (const ability of burnable) {
+    damage[ability] = Math.max(0, abilities[ability].max - abilities[ability].current);
+  }
+  return damage;
+}
+
+/**
+ * Check if any spellburn damage remains on a burnable ability
+ *
+ * @param burnable - Abilities to check. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
+ */
+export function hasSpellburnDamage(
+  abilities: AbilityScores,
+  burnable: readonly DCCAbilityId[] = DEFAULT_SPELLBURN_ABILITIES
+): boolean {
+  return burnable.some((ability) => abilities[ability].current < abilities[ability].max);
+}
+
+// =============================================================================
+// Helpers
+// =============================================================================
+
+/** Every DCC ability, in standard order. */
+const ALL_ABILITIES: readonly DCCAbilityId[] = ["str", "agl", "sta", "per", "int", "lck"];
+
+/** The abilities a commitment names, in standard DCC order. */
+function committedAbilities(commitment: SpellburnCommitment): DCCAbilityId[] {
+  return ALL_ABILITIES.filter((ability) => commitment[ability] !== undefined);
+}
+
+/** An ability's full name, for messages. */
+function abilityName(ability: DCCAbilityId): string {
+  return DCC_ABILITIES.find((definition) => definition.id === ability)?.name ?? ability;
+}
+
+/** Build a new AbilityScores record, transforming each score. */
+function mapAbilities(
+  abilities: AbilityScores,
+  transform: (ability: DCCAbilityId, score: AbilityScore) => AbilityScore
+): AbilityScores {
+  return {
+    str: transform("str", abilities.str),
+    agl: transform("agl", abilities.agl),
+    sta: transform("sta", abilities.sta),
+    per: transform("per", abilities.per),
+    int: transform("int", abilities.int),
+    lck: transform("lck", abilities.lck),
+  };
 }

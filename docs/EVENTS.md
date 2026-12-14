@@ -108,7 +108,7 @@ interface SpellEvents {
 | `onSpellLost` | Spell lost for the day | `SpellCastResult` with `spellLost: true` |
 | `onCorruptionTriggered` | Wizard/elf gains corruption (`calculateSpellCheck()` only) | `SpellCastResult`, `CorruptionResult` |
 | `onDisapprovalIncreased` | Cleric disapproval range grows | `SpellCastResult`, new range (number) |
-| `onSpellburnApplied` | Spellburn points committed | `SpellburnCommitment` (str, agl, sta) |
+| `onSpellburnApplied` | Spellburn points committed | `SpellburnCommitment` (points per ability) |
 | `onMercurialEffect` | The spellbook entry carries a mercurial effect (unless `skipMercurial`) | `MercurialEffect`, `SpellCastResult` |
 | `onPatronTaint` | Patron taint acquired (`calculateSpellCheck()` only) | `SpellCastResult`, `PatronTaintResult` (a minimal result with `roll: 0` if no taint table was supplied) |
 
@@ -293,11 +293,10 @@ interface CorruptionResult {
 ### SpellburnCommitment
 
 ```typescript
-interface SpellburnCommitment {
-  str: number;   // Strength points burned
-  agl: number;   // Agility points burned
-  sta: number;   // Stamina points burned
-}
+// Points burned per ability; an absent ability burns nothing.
+// Standard spellburn uses str, agl and sta (DEFAULT_SPELLBURN_ABILITIES);
+// a homebrew or module class may burn others.
+type SpellburnCommitment = Partial<Record<DCCAbilityId, number>>;
 ```
 
 ### MercurialEffect
@@ -513,19 +512,15 @@ export function createFoundrySpellEvents(actor: Actor): SpellEvents {
     },
 
     onSpellburnApplied: (burn) => {
-      // Update ability scores
+      // Update ability scores (any ability the class burns, not just
+      // str/agl/sta)
       const updates: Record<string, number> = {};
-      if (burn.str > 0) {
-        updates["system.abilities.str.value"] =
-          actor.system.abilities.str.value - burn.str;
-      }
-      if (burn.agl > 0) {
-        updates["system.abilities.agl.value"] =
-          actor.system.abilities.agl.value - burn.agl;
-      }
-      if (burn.sta > 0) {
-        updates["system.abilities.sta.value"] =
-          actor.system.abilities.sta.value - burn.sta;
+      for (const ability of DCC_ABILITY_IDS) {
+        const points = burn[ability] ?? 0;
+        if (points > 0) {
+          updates[`system.abilities.${ability}.value`] =
+            actor.system.abilities[ability].value - points;
+        }
       }
       actor.update(updates);
     },

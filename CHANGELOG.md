@@ -9,6 +9,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- **Spellburn can draw from any ability, for homebrew and module classes.**
+  `validateSpellburn`, `getMaxSpellburn`, `getTotalMaxSpellburn`,
+  `recoverSpellburn`, `fullyRecoverSpellburn`, `getSpellburnDamage`,
+  `hasSpellburnDamage` and `createEmptySpellburn` take an optional list of
+  burnable abilities, defaulting to the new `DEFAULT_SPELLBURN_ABILITIES`
+  (Strength, Agility, Stamina). New `DCC_ABILITY_IDS` lists every ability ID. `validateSpellburn` rejects a burn on an
+  ability outside the list. `totalSpellburn` and `applySpellburn` work on
+  whatever abilities the commitment names, so `castSpell`,
+  `calculateSpellCheck` and `invokePatron` count a burn from any ability.
+  (foundryvtt-dcc/dcc#1187)
+
 - **Disapproval die and per-failure increase are configurable, for homebrew
   classes.** `rollDisapproval` and `checkAndRollDisapproval` accept an optional
   `dieFaces` in their roll options (default 4), used for both the reported
@@ -19,6 +30,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `calculateDisapprovalIncrease` returns 0, so `castSpell` neither raises the
   range nor fires `onDisapprovalIncreased`. A natural inside the range is still
   an automatic failure. (foundryvtt-dcc/dcc#1001)
+
+### Changed
+
+- **BREAKING: `SpellburnCommitment` is now
+  `Partial<Record<DCCAbilityId, number>>`.** Existing `{ str, agl, sta }`
+  values still fit, but TypeScript callers that read `commitment.str` (and
+  the rest) now get `number | undefined` and need a `?? 0`. Patron
+  invocation input (`InvokePatronInput.spellburn`) uses the same type. At
+  runtime, a commitment that names another ability (`per`, `int`, `lck`)
+  used to have that key ignored: now `totalSpellburn` counts it,
+  `applySpellburn` lowers it, and `validateSpellburn` rejects it unless the
+  ability is in the `burnable` list. Keys that are not ability IDs are
+  still ignored. (foundryvtt-dcc/dcc#1187)
 
 ### Fixed
 

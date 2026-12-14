@@ -892,6 +892,25 @@ describe("calculateSpellCheck", () => {
     expect(result.spellburnApplied).toEqual({ str: 3, agl: 0, sta: 2 });
   });
 
+  it("includes spellburn from a non-default ability in modifiers", () => {
+    const wizard = createTestWizard();
+
+    const result = calculateSpellCheck(
+      wizard,
+      {
+        spell: testSpell,
+        spellburn: { per: 2 },
+      },
+      {
+        roller: () => 10,
+      }
+    );
+
+    // Total = 10 (roll) + 2 (INT) + 3 (level) + 2 (spellburn) = 17
+    expect(result.total).toBe(17);
+    expect(result.spellburnApplied).toEqual({ per: 2 });
+  });
+
   it("includes luck burn in modifiers", () => {
     const wizard = createTestWizard();
 

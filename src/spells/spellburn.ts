@@ -10,7 +10,7 @@
 import type { SpellburnCommitment } from "../types/spells.js";
 import type { AbilityScores, AbilityScore } from "../types/character.js";
 import type { DCCAbilityId } from "../types/system.js";
-import { DCC_ABILITIES } from "../types/system.js";
+import { DCC_ABILITIES, DCC_ABILITY_IDS } from "../types/system.js";
 import { DEFAULT_SPELLBURN_ABILITIES, totalSpellburn } from "../types/spells.js";
 
 // =============================================================================
@@ -40,7 +40,6 @@ export interface SpellburnValidationResult {
  *   burning Stamina to 0 kills the caster.
  * - Can only burn from the caster's burnable abilities (Strength, Agility
  *   and Stamina unless `burnable` says otherwise)
- * - Total burn must be positive to have any effect
  *
  * @param abilities - The caster's current ability scores
  * @param commitment - Points to burn per ability
@@ -167,7 +166,8 @@ function applyBurnToAbility(ability: AbilityScore, burn: number): AbilityScore {
  * Recover spellburn damage (1 point per day per ability).
  * Returns new ability scores with recovered values.
  *
- * @param burnable - Abilities to recover. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
+ * @param burnable - Abilities to recover. Defaults to `DEFAULT_SPELLBURN_ABILITIES`;
+ *   pass the same list the caster burns from.
  */
 export function recoverSpellburn(
   abilities: AbilityScores,
@@ -197,7 +197,8 @@ function recoverAbility(ability: AbilityScore, points: number): AbilityScore {
  * Fully recover all spellburn damage.
  * Restores every burnable ability to its max value.
  *
- * @param burnable - Abilities to recover. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
+ * @param burnable - Abilities to recover. Defaults to `DEFAULT_SPELLBURN_ABILITIES`;
+ *   pass the same list the caster burns from.
  */
 export function fullyRecoverSpellburn(
   abilities: AbilityScores,
@@ -212,7 +213,8 @@ export function fullyRecoverSpellburn(
  * Get the current spellburn damage (difference between max and current)
  * for each burnable ability.
  *
- * @param burnable - Abilities to include. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
+ * @param burnable - Abilities to include. Defaults to `DEFAULT_SPELLBURN_ABILITIES`;
+ *   pass the same list the caster burns from.
  */
 export function getSpellburnDamage(
   abilities: AbilityScores,
@@ -228,7 +230,8 @@ export function getSpellburnDamage(
 /**
  * Check if any spellburn damage remains on a burnable ability
  *
- * @param burnable - Abilities to check. Defaults to `DEFAULT_SPELLBURN_ABILITIES`.
+ * @param burnable - Abilities to check. Defaults to `DEFAULT_SPELLBURN_ABILITIES`;
+ *   pass the same list the caster burns from.
  */
 export function hasSpellburnDamage(
   abilities: AbilityScores,
@@ -241,12 +244,9 @@ export function hasSpellburnDamage(
 // Helpers
 // =============================================================================
 
-/** Every DCC ability, in standard order. */
-const ALL_ABILITIES: readonly DCCAbilityId[] = ["str", "agl", "sta", "per", "int", "lck"];
-
 /** The abilities a commitment names, in standard DCC order. */
 function committedAbilities(commitment: SpellburnCommitment): DCCAbilityId[] {
-  return ALL_ABILITIES.filter((ability) => commitment[ability] !== undefined);
+  return DCC_ABILITY_IDS.filter((ability) => commitment[ability] !== undefined);
 }
 
 /** An ability's full name, for messages. */

@@ -512,19 +512,15 @@ export function createFoundrySpellEvents(actor: Actor): SpellEvents {
     },
 
     onSpellburnApplied: (burn) => {
-      // Update ability scores
+      // Update ability scores (any ability the class burns, not just
+      // str/agl/sta)
       const updates: Record<string, number> = {};
-      if (burn.str > 0) {
-        updates["system.abilities.str.value"] =
-          actor.system.abilities.str.value - burn.str;
-      }
-      if (burn.agl > 0) {
-        updates["system.abilities.agl.value"] =
-          actor.system.abilities.agl.value - burn.agl;
-      }
-      if (burn.sta > 0) {
-        updates["system.abilities.sta.value"] =
-          actor.system.abilities.sta.value - burn.sta;
+      for (const ability of DCC_ABILITY_IDS) {
+        const points = burn[ability] ?? 0;
+        if (points > 0) {
+          updates[`system.abilities.${ability}.value`] =
+            actor.system.abilities[ability].value - points;
+        }
       }
       actor.update(updates);
     },

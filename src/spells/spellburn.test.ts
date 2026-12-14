@@ -122,6 +122,11 @@ describe("per-class burnable abilities", () => {
     expect(after.str.current).toBe(12);
   });
 
+  it("totals only ability IDs and treats an undefined ability as 0", () => {
+    const commitment = { str: 3, agl: undefined, total: 3 } as unknown as Parameters<typeof totalSpellburn>[0];
+    expect(totalSpellburn(commitment)).toBe(3);
+  });
+
   it("recovers only the listed abilities", () => {
     const burned = applySpellburn(abilities(12, 12, 12), { str: 2, per: 2 });
     const after = recoverSpellburn(burned, 1, ["per"]);

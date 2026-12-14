@@ -28,6 +28,11 @@ export interface AbilityDefinition {
 export type DCCAbilityId = "str" | "agl" | "sta" | "per" | "int" | "lck";
 
 /**
+ * Every DCC ability ID, in standard order
+ */
+export const DCC_ABILITY_IDS: readonly DCCAbilityId[] = ["str", "agl", "sta", "per", "int", "lck"];
+
+/**
  * Alignment options
  */
 export type Alignment = "l" | "n" | "c";

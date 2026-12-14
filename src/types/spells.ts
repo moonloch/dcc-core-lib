@@ -11,6 +11,7 @@
 
 import type { DieType, LegacyRollModifier, RollOptions } from "./dice.js";
 import type { DCCAbilityId } from "./system.js";
+import { DCC_ABILITY_IDS } from "./system.js";
 import type { ResultTier, TableEffect, SimpleTable, TieredTable } from "../tables/types.js";
 
 // =============================================================================
@@ -505,11 +506,13 @@ export function createEmptySpellburn(
 
 /**
  * Calculate total spellburn points across every ability in the commitment.
+ * Only DCC ability IDs count: any other key on the object is ignored, the
+ * same as `validateSpellburn` and `applySpellburn` ignore it.
  */
 export function totalSpellburn(commitment: SpellburnCommitment): number {
   let total = 0;
-  for (const points of Object.values(commitment)) {
-    total += points;
+  for (const ability of DCC_ABILITY_IDS) {
+    total += commitment[ability] ?? 0;
   }
   return total;
 }

@@ -63,6 +63,9 @@ export interface SpellCheckInput {
   /** Action die override (if not d20) */
   actionDie?: DieType;
 
+  /** How many action dice to roll and add together (default 1) */
+  actionDieCount?: number;
+
   /** Result table for spell effects (pre-loaded) */
   resultTable?: TieredTable;
 
@@ -269,6 +272,9 @@ export function buildSpellCastInput(
   if (input.actionDie !== undefined) {
     castInput.actionDie = input.actionDie;
   }
+  if (input.actionDieCount !== undefined) {
+    castInput.actionDieCount = input.actionDieCount;
+  }
 
   if (input.resultTable !== undefined) {
     castInput.resultTable = input.resultTable;
@@ -431,7 +437,8 @@ export function calculateSpellCheck(
     castInput.disapprovalRange !== undefined
   ) {
     const disapproval = handleClericDisapproval(
-      baseResult.natural,
+      // A fumble on several dice counts as a natural 1, though it totals more
+      baseResult.fumble ? 1 : baseResult.natural,
       castInput.disapprovalRange,
       input.disapprovalTable,
       getDisapprovalLuckModifier(castInput),

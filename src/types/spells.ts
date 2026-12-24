@@ -674,6 +674,12 @@ export interface SpellCastInput {
   /** Action die override (if not d20) */
   actionDie?: DieType;
 
+  /**
+   * How many action dice to roll and add together (default 1), for effects
+   * that replace the action die with several, e.g. 2d12.
+   */
+  actionDieCount?: number;
+
   /** Result table for spell effects (pre-loaded) */
   resultTable?: TieredTable;
 
@@ -697,7 +703,7 @@ export interface SpellCastResult {
   /** Die used for the check */
   die: DieType;
 
-  /** Natural die result (before modifiers) */
+  /** Natural die result (before modifiers); the sum when several dice are rolled */
   natural?: number;
 
   /** Total check result (after all modifiers) */
@@ -709,10 +715,10 @@ export interface SpellCastResult {
   /** All modifiers applied */
   modifiers: LegacyRollModifier[];
 
-  /** Was this a critical (natural 20)? */
+  /** Was this a critical (the highest roll the dice can make)? */
   critical: boolean;
 
-  /** Was this a fumble (natural 1)? */
+  /** Was this a fumble (the lowest roll the dice can make)? */
   fumble: boolean;
 
   /**

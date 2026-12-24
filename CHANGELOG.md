@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Spell checks can roll several action dice.** `SpellCastInput` and
+  `SpellCheckInput` take an optional `actionDieCount` (default 1), so a check
+  can roll `2d12` in place of `1d12`. The check fumbles on the lowest roll the
+  dice can make (2 on two dice) and is a critical on the highest (24 on 2d12);
+  the new `isSpellCheckFumble` and `isSpellCheckCritical` hold those rules. A
+  fumble on several dice counts as a natural 1 for corruption and disapproval.
+  Checks on one die are unchanged.
+
 ## [0.17.0] - 2026-12-14
 
 ### Added

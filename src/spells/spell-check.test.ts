@@ -1045,6 +1045,68 @@ describe("calculateSpellCheck with profileOverride", () => {
   });
 });
 
+describe("spell check on several action dice", () => {
+  function castTwoDice(diceTotal: number, seen: string[] = []) {
+    return calculateSpellCheck(
+      createTestWizard(),
+      { spell: testSpell, actionDie: "d12", actionDieCount: 2 },
+      {
+        roller: (expression) => {
+          seen.push(expression);
+          return diceTotal;
+        },
+      }
+    );
+  }
+
+  it("rolls every die, and one die's highest face is not a critical", () => {
+    const seen: string[] = [];
+    const result = castTwoDice(12, seen);
+
+    expect(result.formula).toMatch(/^2d12\+/);
+    expect(seen).toEqual(["2d12"]);
+    expect(result.natural).toBe(12);
+    expect(result.critical).toBe(false);
+    expect(result.fumble).toBe(false);
+  });
+
+  it("fumbles only on the lowest roll the dice can make", () => {
+    const result = castTwoDice(2);
+    expect(result.fumble).toBe(true);
+    expect(result.total).toBe(1);
+    expect(result.corruptionTriggered).toBe(true);
+
+    expect(castTwoDice(3).fumble).toBe(false);
+  });
+
+  it("is a critical only on the highest roll the dice can make", () => {
+    expect(castTwoDice(24).critical).toBe(true);
+    expect(castTwoDice(23).critical).toBe(false);
+  });
+
+  it("treats a cleric's fumble as a natural 1 for disapproval", () => {
+    const seen: string[] = [];
+    const result = calculateSpellCheck(
+      createTestCleric(),
+      {
+        spell: clericSpell,
+        actionDie: "d10",
+        actionDieCount: 2,
+        disapprovalTable: mockDisapprovalTable,
+      },
+      {
+        roller: (expression) => {
+          seen.push(expression);
+          return 2;
+        },
+      }
+    );
+
+    expect(result.disapprovalIncrease).toBe(1);
+    expect(seen).toEqual(["2d10", "1d4"]);
+  });
+});
+
 describe("castSpell with optional spellbookEntry", () => {
   // Synthetic spell-check definition used by naked / GM-arbitrated /
   // skill-table-borrowed casts where the caster carries no spellbook

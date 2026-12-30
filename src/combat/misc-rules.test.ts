@@ -238,7 +238,7 @@ describe("Charge", () => {
     it("should calculate minimum distance as half speed", () => {
       expect(getChargeModifiers(30).minDistance).toBe(15);
       expect(getChargeModifiers(40).minDistance).toBe(20);
-      expect(getChargeModifiers(25).minDistance).toBe(12);
+      expect(getChargeModifiers(25).minDistance).toBe(12.5);
     });
   });
 
@@ -1007,7 +1007,15 @@ describe("Mounted Combat", () => {
       expect(result.requiresStayMountedCheck).toBe(false);
     });
 
-    it("should only spook warhorse at half HP", () => {
+    it("should not spook a warhorse at exactly half HP", () => {
+      const { result, newState } = checkHorseSpooked(createMountState("warhorse", 20), 10);
+      expect(result.spooked).toBe(false);
+
+      // The next wound takes it below half for the first time
+      expect(checkHorseSpooked(newState, 1).result.spooked).toBe(true);
+    });
+
+    it("should only spook warhorse below half HP", () => {
       const mount = createMountState("warhorse", 20);
 
       // Light wound - no spook
@@ -1053,7 +1061,7 @@ describe("Mounted Combat", () => {
       const result = makeStayMountedCheck(12, true, "horse spooked", 10, roller);
 
       expect(result.dieUsed).toBe("1d20");
-      expect(result.roll).toBe(16); // 15 + 1 (AGL mod for 12)
+      expect(result.roll).toBe(15); // 15 + 0 (AGL mod for 12)
       expect(result.stayedMounted).toBe(true);
       expect(result.isProne).toBe(false);
     });
@@ -1072,17 +1080,17 @@ describe("Mounted Combat", () => {
       const roller = createMockRoller(7);
       const result = makeStayMountedCheck(16, true, "test", 10, roller);
 
-      // 16 AGL = +3 modifier
-      expect(result.roll).toBe(10); // 7 + 3
-      expect(result.stayedMounted).toBe(true);
+      // 16 AGL = +2 modifier
+      expect(result.roll).toBe(9); // 7 + 2
+      expect(result.stayedMounted).toBe(false);
     });
 
     it("should handle negative Agility modifier", () => {
       const roller = createMockRoller(10);
       const result = makeStayMountedCheck(6, true, "test", 10, roller);
 
-      // 6 AGL = -2 modifier
-      expect(result.roll).toBe(8); // 10 - 2
+      // 6 AGL = -1 modifier
+      expect(result.roll).toBe(9); // 10 - 1
       expect(result.stayedMounted).toBe(false);
     });
   });
@@ -1100,14 +1108,11 @@ describe("Mounted Combat", () => {
       expect(isLanceOrSpear("boar spear")).toBe(true);
     });
 
-    it("should identify javelin", () => {
-      expect(isLanceOrSpear("javelin")).toBe(true);
-    });
-
     it("should not match other weapons", () => {
       expect(isLanceOrSpear("sword")).toBe(false);
       expect(isLanceOrSpear("longsword")).toBe(false);
       expect(isLanceOrSpear("axe")).toBe(false);
+      expect(isLanceOrSpear("javelin")).toBe(false);
     });
   });
 

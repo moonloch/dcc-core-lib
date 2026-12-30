@@ -32,6 +32,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - **The grapple size bonus no longer stops at four times the size.** It keeps
   doubling for each further multiple (core rulebook p. 96).
+- **Mounted combat follows the core rulebook (p. 87, Table 3-1).** A warhorse
+  is spooked below half its hit points, not at exactly half;
+  `makeStayMountedCheck` uses the Table 1-1 Agility modifier; and a javelin no
+  longer counts as a lance or spear for a mounted charge.
+  (foundryvtt-dcc/dcc#973)
+- **A charge needs a full half of the speed (p. 96).** An odd half was rounded
+  down, so 12' was enough at speed 25.
 
 ## [0.17.0] - 2026-12-14
 

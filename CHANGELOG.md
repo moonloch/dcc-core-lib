@@ -16,6 +16,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the new `isSpellCheckFumble` and `isSpellCheckCritical` hold those rules. A
   fumble on several dice counts as a natural 1 for corruption and disapproval.
   Checks on one die are unchanged.
+- **Grapple rolls use each side's real attack dice.** `GrappleParticipant`
+  takes an optional `actionDie` (default `d20`) and `deedDie`. `GrappleResult`
+  reports the deed rolls and the defender's modifiers (`defenderModifiers`),
+  and `modifiers` now includes the attack bonus. (foundryvtt-dcc/dcc#973)
+
+### Changed
+
+- **Breaking: `GrappleParticipant.sizeCategory` is now `size`,** a linear
+  measure in any unit. The old docs asked for a size category (small 1,
+  medium 2, large 3), but the size bonus depends on the ratio of the two
+  sizes, so a large creature got no bonus against a medium one.
+
+### Fixed
+
+- **The grapple size bonus no longer stops at four times the size.** It keeps
+  doubling for each further multiple (core rulebook p. 96).
 
 ## [0.17.0] - 2026-12-14
 

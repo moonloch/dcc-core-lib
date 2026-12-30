@@ -501,9 +501,16 @@ describe("Grappling", () => {
       expect(getGrappleSizeBonus(6, 2)).toBe(8);
     });
 
-    it("should return +16 for quadruple size or more", () => {
+    it("should return +16 for quadruple size and keep doubling past it", () => {
       expect(getGrappleSizeBonus(8, 2)).toBe(16);
-      expect(getGrappleSizeBonus(16, 2)).toBe(16);
+      expect(getGrappleSizeBonus(10, 2)).toBe(32);
+      expect(getGrappleSizeBonus(12, 2)).toBe(64);
+    });
+
+    it("should round a partial multiple down and ignore a missing size", () => {
+      expect(getGrappleSizeBonus(9, 6)).toBe(0);
+      expect(getGrappleSizeBonus(15, 6)).toBe(4);
+      expect(getGrappleSizeBonus(6, 0)).toBe(0);
     });
 
     it("should return 0 for smaller attacker", () => {
@@ -513,19 +520,19 @@ describe("Grappling", () => {
 
   describe("getGrappleModifier", () => {
     it("should use higher of STR or AGL for characters", () => {
-      expect(getGrappleModifier({ attackBonus: 0, strengthMod: 3, agilityMod: 1, sizeCategory: 2 })).toBe(3);
-      expect(getGrappleModifier({ attackBonus: 0, strengthMod: 1, agilityMod: 4, sizeCategory: 2 })).toBe(4);
+      expect(getGrappleModifier({ attackBonus: 0, strengthMod: 3, agilityMod: 1, size: 2 })).toBe(3);
+      expect(getGrappleModifier({ attackBonus: 0, strengthMod: 1, agilityMod: 4, size: 2 })).toBe(4);
     });
 
     it("should use hit dice for monsters", () => {
-      expect(getGrappleModifier({ attackBonus: 0, strengthMod: 3, agilityMod: 1, sizeCategory: 2, hitDice: 8 })).toBe(8);
+      expect(getGrappleModifier({ attackBonus: 0, strengthMod: 3, agilityMod: 1, size: 2, hitDice: 8 })).toBe(8);
     });
   });
 
   describe("resolveGrapple", () => {
     it("should resolve in favor of higher total", () => {
-      const attacker = { attackBonus: 2, strengthMod: 3, agilityMod: 1, sizeCategory: 2 };
-      const defender = { attackBonus: 1, strengthMod: 1, agilityMod: 2, sizeCategory: 2 };
+      const attacker = { attackBonus: 2, strengthMod: 3, agilityMod: 1, size: 2 };
+      const defender = { attackBonus: 1, strengthMod: 1, agilityMod: 2, size: 2 };
       const roller = createSequenceRoller([15, 10]); // attacker 15, defender 10
 
       const result = resolveGrapple(attacker, defender, roller);
@@ -538,8 +545,8 @@ describe("Grappling", () => {
     });
 
     it("should apply size bonus", () => {
-      const attacker = { attackBonus: 0, strengthMod: 2, agilityMod: 0, sizeCategory: 4 }; // Large
-      const defender = { attackBonus: 0, strengthMod: 2, agilityMod: 0, sizeCategory: 2 }; // Medium
+      const attacker = { attackBonus: 0, strengthMod: 2, agilityMod: 0, size: 4 }; // Large
+      const defender = { attackBonus: 0, strengthMod: 2, agilityMod: 0, size: 2 }; // Medium
       const roller = createSequenceRoller([10, 10]); // Equal rolls
 
       const result = resolveGrapple(attacker, defender, roller);
@@ -550,9 +557,43 @@ describe("Grappling", () => {
       expect(result.attackerWins).toBe(true);
     });
 
+    it("should roll each side's action die and deed die", () => {
+      const rolled: string[] = [];
+      const values = [12, 3, 9, 4];
+      const roller: DiceRoller = (expression) => {
+        rolled.push(expression);
+        return values[rolled.length - 1] ?? 0;
+      };
+      const attacker = { attackBonus: 1, actionDie: "d16" as const, deedDie: "d3" as const, strengthMod: 2, agilityMod: 0, size: 6 };
+      const defender = { attackBonus: 0, deedDie: "d5" as const, strengthMod: 1, agilityMod: 0, size: 6 };
+
+      const result = resolveGrapple(attacker, defender, roller);
+
+      expect(rolled).toEqual(["1d16", "1d3", "1d20", "1d5"]);
+      expect(result.attackerDeedRoll).toBe(3);
+      expect(result.attackerTotal).toBe(18); // 12 + 3 + 1 + 2
+      expect(result.defenderDeedRoll).toBe(4);
+      expect(result.defenderTotal).toBe(14); // 9 + 4 + 0 + 1
+    });
+
+    it("should itemize both sides' modifiers", () => {
+      const attacker = { attackBonus: 5, strengthMod: 0, agilityMod: 0, size: 12, hitDice: 4 };
+      const defender = { attackBonus: 1, strengthMod: 0, agilityMod: 2, size: 6 };
+
+      const result = resolveGrapple(attacker, defender, createMockRoller(10));
+
+      expect(result.modifiers.map((m) => [m.source, m.value])).toEqual([["attack-bonus", 5], ["hit-dice", 4], ["size", 4]]);
+      expect(result.defenderModifiers.map((m) => [m.source, m.value])).toEqual([["attack-bonus", 1], ["ability", 2]]);
+    });
+
+    it("should give a tie to the defender", () => {
+      const side = { attackBonus: 1, strengthMod: 1, agilityMod: 0, size: 6 };
+      expect(resolveGrapple(side, side, createMockRoller(10)).attackerWins).toBe(false);
+    });
+
     it("should allow defender to win", () => {
-      const attacker = { attackBonus: 1, strengthMod: 1, agilityMod: 0, sizeCategory: 2 };
-      const defender = { attackBonus: 3, strengthMod: 4, agilityMod: 2, sizeCategory: 2 };
+      const attacker = { attackBonus: 1, strengthMod: 1, agilityMod: 0, size: 2 };
+      const defender = { attackBonus: 3, strengthMod: 4, agilityMod: 2, size: 2 };
       const roller = createSequenceRoller([8, 15]); // attacker low, defender high
 
       const result = resolveGrapple(attacker, defender, roller);
@@ -572,6 +613,7 @@ describe("Grappling", () => {
         attackerWins: true,
         targetPinned: true,
         modifiers: [],
+        defenderModifiers: [],
       };
       const text = formatGrappleResult(result, "Ogre", "Fighter");
       expect(text).toContain("Ogre");
@@ -590,6 +632,7 @@ describe("Grappling", () => {
         attackerWins: false,
         targetPinned: false,
         modifiers: [],
+        defenderModifiers: [],
       };
       const text = formatGrappleResult(result, "Thief", "Guard");
       expect(text).toContain("resists");
@@ -1196,14 +1239,14 @@ describe("Integration: Combat Scenarios", () => {
       attackBonus: 4,
       strengthMod: 4,
       agilityMod: 0,
-      sizeCategory: 3, // Large
+      size: 3, // Large
       hitDice: 4,
     };
     const warrior = {
       attackBonus: 3,
       strengthMod: 3,
       agilityMod: 1,
-      sizeCategory: 2, // Medium
+      size: 2, // Medium
     };
 
     // Ogre rolls 12, warrior rolls 15

@@ -971,7 +971,7 @@ Original weapon die (before step-down)
 
 ### MissileRangeBands
 
-Defined in: [combat/misc-rules.ts:622](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L622)
+Defined in: [combat/misc-rules.ts:623](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L623)
 
 A missile weapon's three range increments, in the scene's distance unit
 (typically feet). Each value is the maximum distance for that band.
@@ -984,7 +984,7 @@ A missile weapon's three range increments, in the scene's distance unit
 short: number;
 ```
 
-Defined in: [combat/misc-rules.ts:624](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L624)
+Defined in: [combat/misc-rules.ts:625](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L625)
 
 Maximum distance for short range (no penalty)
 
@@ -994,7 +994,7 @@ Maximum distance for short range (no penalty)
 medium: number;
 ```
 
-Defined in: [combat/misc-rules.ts:627](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L627)
+Defined in: [combat/misc-rules.ts:628](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L628)
 
 Maximum distance for medium range (-2 to attack)
 
@@ -1004,7 +1004,7 @@ Maximum distance for medium range (-2 to attack)
 long: number;
 ```
 
-Defined in: [combat/misc-rules.ts:630](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L630)
+Defined in: [combat/misc-rules.ts:631](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L631)
 
 Maximum distance for long range (-1d to the action die)
 
@@ -1012,7 +1012,7 @@ Maximum distance for long range (-1d to the action die)
 
 ### MissileRangePenalty
 
-Defined in: [combat/misc-rules.ts:636](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L636)
+Defined in: [combat/misc-rules.ts:637](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L637)
 
 The penalty owed for a missile attack at a given distance.
 
@@ -1024,7 +1024,7 @@ The penalty owed for a missile attack at a given distance.
 band: MissileRangeBand;
 ```
 
-Defined in: [combat/misc-rules.ts:638](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L638)
+Defined in: [combat/misc-rules.ts:639](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L639)
 
 Which range band the target falls into
 
@@ -1034,7 +1034,7 @@ Which range band the target falls into
 attackModifier: number;
 ```
 
-Defined in: [combat/misc-rules.ts:641](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L641)
+Defined in: [combat/misc-rules.ts:642](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L642)
 
 Flat modifier to the attack roll (e.g. -2 at medium range, 0 otherwise)
 
@@ -1044,7 +1044,7 @@ Flat modifier to the attack roll (e.g. -2 at medium range, 0 otherwise)
 actionDieSteps: number;
 ```
 
-Defined in: [combat/misc-rules.ts:644](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L644)
+Defined in: [combat/misc-rules.ts:645](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L645)
 
 Dice-chain steps applied to the action die (e.g. -1 at long range, 0 otherwise)
 
@@ -1054,7 +1054,7 @@ Dice-chain steps applied to the action die (e.g. -1 at long range, 0 otherwise)
 optional actionDie?: string;
 ```
 
-Defined in: [combat/misc-rules.ts:647](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L647)
+Defined in: [combat/misc-rules.ts:648](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L648)
 
 The action die after applying [actionDieSteps](#actiondiesteps) (only when an action die was supplied)
 
@@ -1064,7 +1064,7 @@ The action die after applying [actionDieSteps](#actiondiesteps) (only when an ac
 outOfRange: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:650](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L650)
+Defined in: [combat/misc-rules.ts:651](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L651)
 
 Whether the target is beyond the weapon's maximum (long) range
 
@@ -1072,7 +1072,7 @@ Whether the target is beyond the weapon's maximum (long) range
 
 ### WithdrawalOpponent
 
-Defined in: [combat/misc-rules.ts:1064](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1064)
+Defined in: [combat/misc-rules.ts:1065](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1065)
 
 Opponent info for withdrawal attacks of opportunity
 
@@ -1084,9 +1084,19 @@ Opponent info for withdrawal attacks of opportunity
 name: string;
 ```
 
-Defined in: [combat/misc-rules.ts:1066](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1066)
+Defined in: [combat/misc-rules.ts:1067](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1067)
 
 Opponent's name/identifier
+
+##### actionDie?
+
+```ts
+optional actionDie?: `d${number}`;
+```
+
+Defined in: [combat/misc-rules.ts:1070](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1070)
+
+Opponent's action die (default "d20")
 
 ##### attackBonus
 
@@ -1094,7 +1104,7 @@ Opponent's name/identifier
 attackBonus: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1069](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1069)
+Defined in: [combat/misc-rules.ts:1073](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1073)
 
 Opponent's attack bonus
 
@@ -1104,7 +1114,7 @@ Opponent's attack bonus
 damageDie: string;
 ```
 
-Defined in: [combat/misc-rules.ts:1072](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1072)
+Defined in: [combat/misc-rules.ts:1076](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1076)
 
 Opponent's damage die
 
@@ -1114,7 +1124,7 @@ Opponent's damage die
 strengthMod: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1075](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1075)
+Defined in: [combat/misc-rules.ts:1079](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1079)
 
 Opponent's strength modifier for damage
 
@@ -1122,7 +1132,7 @@ Opponent's strength modifier for damage
 
 ### AttackOfOpportunityResult
 
-Defined in: [combat/misc-rules.ts:1081](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1081)
+Defined in: [combat/misc-rules.ts:1085](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1085)
 
 Result of a single attack of opportunity
 
@@ -1134,7 +1144,7 @@ Result of a single attack of opportunity
 opponentName: string;
 ```
 
-Defined in: [combat/misc-rules.ts:1083](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1083)
+Defined in: [combat/misc-rules.ts:1087](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1087)
 
 Opponent making the attack
 
@@ -1144,7 +1154,7 @@ Opponent making the attack
 attackRoll: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1086](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1086)
+Defined in: [combat/misc-rules.ts:1090](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1090)
 
 Attack roll
 
@@ -1154,7 +1164,7 @@ Attack roll
 attackTotal: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1089](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1089)
+Defined in: [combat/misc-rules.ts:1093](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1093)
 
 Total attack (roll + bonus)
 
@@ -1164,7 +1174,7 @@ Total attack (roll + bonus)
 hit: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1092](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1092)
+Defined in: [combat/misc-rules.ts:1096](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1096)
 
 Whether the attack hit
 
@@ -1174,7 +1184,7 @@ Whether the attack hit
 optional damage?: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1095](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1095)
+Defined in: [combat/misc-rules.ts:1099](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1099)
 
 Damage dealt (if hit)
 
@@ -1182,7 +1192,7 @@ Damage dealt (if hit)
 
 ### WithdrawalResult
 
-Defined in: [combat/misc-rules.ts:1101](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1101)
+Defined in: [combat/misc-rules.ts:1105](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1105)
 
 Result of withdrawing from melee
 
@@ -1194,7 +1204,7 @@ Result of withdrawing from melee
 numOpponents: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1103](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1103)
+Defined in: [combat/misc-rules.ts:1107](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1107)
 
 Number of opponents who got free attacks
 
@@ -1204,7 +1214,7 @@ Number of opponents who got free attacks
 attacks: AttackOfOpportunityResult[];
 ```
 
-Defined in: [combat/misc-rules.ts:1106](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1106)
+Defined in: [combat/misc-rules.ts:1110](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1110)
 
 Results of each attack of opportunity
 
@@ -1214,7 +1224,7 @@ Results of each attack of opportunity
 totalDamage: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1109](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1109)
+Defined in: [combat/misc-rules.ts:1113](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1113)
 
 Total damage taken
 
@@ -1222,7 +1232,7 @@ Total damage taken
 
 ### MountState
 
-Defined in: [combat/misc-rules.ts:1212](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1212)
+Defined in: [combat/misc-rules.ts:1218](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1218)
 
 State of a mount in combat
 
@@ -1234,7 +1244,7 @@ State of a mount in combat
 horseType: HorseType;
 ```
 
-Defined in: [combat/misc-rules.ts:1214](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1214)
+Defined in: [combat/misc-rules.ts:1220](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1220)
 
 Type of horse
 
@@ -1244,7 +1254,7 @@ Type of horse
 combatTrained: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1217](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1217)
+Defined in: [combat/misc-rules.ts:1223](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1223)
 
 Whether the horse is trained for combat (warhorses always are)
 
@@ -1254,7 +1264,7 @@ Whether the horse is trained for combat (warhorses always are)
 currentHP: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1220](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1220)
+Defined in: [combat/misc-rules.ts:1226](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1226)
 
 Horse's current HP
 
@@ -1264,7 +1274,7 @@ Horse's current HP
 maxHP: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1223](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1223)
+Defined in: [combat/misc-rules.ts:1229](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1229)
 
 Horse's max HP
 
@@ -1274,7 +1284,7 @@ Horse's max HP
 halfHPChecked: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1226](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1226)
+Defined in: [combat/misc-rules.ts:1232](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1232)
 
 Whether first-wounded check has been triggered (for warhorses)
 
@@ -1284,7 +1294,7 @@ Whether first-wounded check has been triggered (for warhorses)
 initiativeMod: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1229](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1229)
+Defined in: [combat/misc-rules.ts:1235](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1235)
 
 Horse's initiative modifier
 
@@ -1294,7 +1304,7 @@ Horse's initiative modifier
 speed: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1232](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1232)
+Defined in: [combat/misc-rules.ts:1238](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1238)
 
 Horse's movement speed
 
@@ -1304,7 +1314,7 @@ Horse's movement speed
 ac: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1235](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1235)
+Defined in: [combat/misc-rules.ts:1241](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1241)
 
 Horse's AC
 
@@ -1314,7 +1324,7 @@ Horse's AC
 optional attackBonus?: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1238](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1238)
+Defined in: [combat/misc-rules.ts:1244](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1244)
 
 Horse's attack bonus (if combat trained)
 
@@ -1324,7 +1334,7 @@ Horse's attack bonus (if combat trained)
 optional damageDie?: string;
 ```
 
-Defined in: [combat/misc-rules.ts:1241](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1241)
+Defined in: [combat/misc-rules.ts:1247](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1247)
 
 Horse's damage die (if combat trained)
 
@@ -1332,7 +1342,7 @@ Horse's damage die (if combat trained)
 
 ### MountedCombatBonuses
 
-Defined in: [combat/misc-rules.ts:1247](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1247)
+Defined in: [combat/misc-rules.ts:1253](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1253)
 
 Mounted combat bonuses
 
@@ -1344,7 +1354,7 @@ Mounted combat bonuses
 acBonus: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1249](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1249)
+Defined in: [combat/misc-rules.ts:1255](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1255)
 
 AC bonus while mounted (+1)
 
@@ -1354,7 +1364,7 @@ AC bonus while mounted (+1)
 attackBonusVsUnmounted: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1252](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1252)
+Defined in: [combat/misc-rules.ts:1258](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1258)
 
 Melee attack bonus vs unmounted opponents (+1 higher ground, Table 4-1)
 
@@ -1364,7 +1374,7 @@ Melee attack bonus vs unmounted opponents (+1 higher ground, Table 4-1)
 lanceDamageDoubled: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1255](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1255)
+Defined in: [combat/misc-rules.ts:1261](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1261)
 
 Whether lance/spear damage dice are doubled (charging)
 
@@ -1372,7 +1382,7 @@ Whether lance/spear damage dice are doubled (charging)
 
 ### StayMountedResult
 
-Defined in: [combat/misc-rules.ts:1261](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1261)
+Defined in: [combat/misc-rules.ts:1267](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1267)
 
 Result of a stay mounted check
 
@@ -1384,7 +1394,7 @@ Result of a stay mounted check
 dieUsed: string;
 ```
 
-Defined in: [combat/misc-rules.ts:1263](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1263)
+Defined in: [combat/misc-rules.ts:1269](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1269)
 
 The die used (d20 trained, d10 untrained)
 
@@ -1394,7 +1404,7 @@ The die used (d20 trained, d10 untrained)
 roll: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1266](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1266)
+Defined in: [combat/misc-rules.ts:1272](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1272)
 
 The roll result
 
@@ -1404,7 +1414,7 @@ The roll result
 dc: number;
 ```
 
-Defined in: [combat/misc-rules.ts:1269](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1269)
+Defined in: [combat/misc-rules.ts:1275](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1275)
 
 The DC to beat
 
@@ -1414,7 +1424,7 @@ The DC to beat
 stayedMounted: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1272](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1272)
+Defined in: [combat/misc-rules.ts:1278](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1278)
 
 Whether the check passed
 
@@ -1424,7 +1434,7 @@ Whether the check passed
 isProne: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1275](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1275)
+Defined in: [combat/misc-rules.ts:1281](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1281)
 
 If failed, character is now prone
 
@@ -1434,7 +1444,7 @@ If failed, character is now prone
 reason: string;
 ```
 
-Defined in: [combat/misc-rules.ts:1278](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1278)
+Defined in: [combat/misc-rules.ts:1284](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1284)
 
 Reason for the check
 
@@ -1442,7 +1452,7 @@ Reason for the check
 
 ### HorseSpookedResult
 
-Defined in: [combat/misc-rules.ts:1284](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1284)
+Defined in: [combat/misc-rules.ts:1290](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1290)
 
 Result of checking if a horse is spooked
 
@@ -1454,7 +1464,7 @@ Result of checking if a horse is spooked
 spooked: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1286](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1286)
+Defined in: [combat/misc-rules.ts:1292](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1292)
 
 Whether the horse is spooked
 
@@ -1464,7 +1474,7 @@ Whether the horse is spooked
 reason: string;
 ```
 
-Defined in: [combat/misc-rules.ts:1289](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1289)
+Defined in: [combat/misc-rules.ts:1295](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1295)
 
 Reason for spook (or why not spooked)
 
@@ -1474,7 +1484,7 @@ Reason for spook (or why not spooked)
 requiresStayMountedCheck: boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1292](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1292)
+Defined in: [combat/misc-rules.ts:1298](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1298)
 
 Whether a stay mounted check is required
 
@@ -1822,7 +1832,7 @@ Effect of having an ability reduced to 0
 type MissileRangeBand = "short" | "medium" | "long" | "out-of-range";
 ```
 
-Defined in: [combat/misc-rules.ts:616](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L616)
+Defined in: [combat/misc-rules.ts:617](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L617)
 
 The three DCC missile range bands, plus the beyond-maximum case.
 
@@ -1840,7 +1850,7 @@ the target cannot be attacked.
 type HorseType = "warhorse" | "riding-horse" | "draft-horse" | "pony";
 ```
 
-Defined in: [combat/misc-rules.ts:1207](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1207)
+Defined in: [combat/misc-rules.ts:1213](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1213)
 
 Type of horse for combat purposes
 
@@ -1983,7 +1993,7 @@ Initiative die when wielding a two-handed weapon (RAW).
 const FIRING_INTO_MELEE_PENALTY: -1 = -1;
 ```
 
-Defined in: [combat/misc-rules.ts:531](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L531)
+Defined in: [combat/misc-rules.ts:532](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L532)
 
 To-hit penalty for making a missile attack at a target engaged in melee
 (DCC core rulebook p. 96). A flat -1 regardless of how many combatants are
@@ -2001,7 +2011,7 @@ from the *friendly-fire* check that happens when such a shot misses — see
 const SUBDUAL_CAPABLE_WEAPONS: readonly ["sword", "longsword", "short sword", "two-handed sword", "axe", "battle axe", "hand axe", "club", "spear", "staff", "quarterstaff"];
 ```
 
-Defined in: [combat/misc-rules.ts:927](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L927)
+Defined in: [combat/misc-rules.ts:928](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L928)
 
 Weapons that can deal subdual damage when the user is proficient
 
@@ -4038,9 +4048,13 @@ function processFireRound(
 ): FireDamageResult;
 ```
 
-Defined in: [combat/misc-rules.ts:370](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L370)
+Defined in: [combat/misc-rules.ts:374](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L374)
 
-Process a round of being on fire
+Process a round of being on fire (core rulebook p. 96; Table 3-4 for the
+order: the save comes before the damage, and success avoids it).
+
+Dice are rolled in this order: Reflex save (if attempted), damage (unless
+the save put the fire out).
 
 #### Parameters
 
@@ -4065,7 +4079,7 @@ Fire damage result
 function getChargeModifiers(speed: number): ChargeModifiers;
 ```
 
-Defined in: [combat/misc-rules.ts:421](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L421)
+Defined in: [combat/misc-rules.ts:422](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L422)
 
 Get charge attack modifiers
 
@@ -4089,7 +4103,7 @@ Charge modifiers
 function isValidCharge(distanceMoved: number, speed: number): boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:436](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L436)
+Defined in: [combat/misc-rules.ts:437](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L437)
 
 Check if a charge is valid
 
@@ -4117,7 +4131,7 @@ function checkDroppedTorch(roller?: DiceRoller): {
 };
 ```
 
-Defined in: [combat/misc-rules.ts:450](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L450)
+Defined in: [combat/misc-rules.ts:451](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L451)
 
 Check if a dropped torch is extinguished
 
@@ -4140,8 +4154,8 @@ Whether the torch went out
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `extinguished` | `boolean` | [combat/misc-rules.ts:450](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L450) |
-| `roll` | `number` | [combat/misc-rules.ts:450](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L450) |
+| `extinguished` | `boolean` | [combat/misc-rules.ts:451](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L451) |
+| `roll` | `number` | [combat/misc-rules.ts:451](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L451) |
 
 ***
 
@@ -4151,7 +4165,7 @@ Whether the torch went out
 function calculateFallingDamage(distanceFeet: number, roller?: DiceRoller): FallingDamageResult;
 ```
 
-Defined in: [combat/misc-rules.ts:474](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L474)
+Defined in: [combat/misc-rules.ts:475](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L475)
 
 Calculate falling damage
 
@@ -4176,7 +4190,7 @@ Falling damage result
 function getFiringIntoMeleePenalty(targetEngagedInMelee: boolean): number;
 ```
 
-Defined in: [combat/misc-rules.ts:543](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L543)
+Defined in: [combat/misc-rules.ts:544](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L544)
 
 Get the to-hit penalty for a missile attack into melee.
 
@@ -4209,7 +4223,7 @@ function checkFiringIntoMelee(
 ): FiringIntoMeleeResult;
 ```
 
-Defined in: [combat/misc-rules.ts:556](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L556)
+Defined in: [combat/misc-rules.ts:557](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L557)
 
 Check if a missed ranged attack hits an ally in melee
 
@@ -4236,7 +4250,7 @@ Result of firing into melee
 function parseMissileRange(range: string): MissileRangeBands | null;
 ```
 
-Defined in: [combat/misc-rules.ts:668](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L668)
+Defined in: [combat/misc-rules.ts:669](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L669)
 
 Parse a DCC missile range string into structured bands.
 
@@ -4273,7 +4287,7 @@ function getMissileRangePenalty(
 ): MissileRangePenalty;
 ```
 
-Defined in: [combat/misc-rules.ts:714](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L714)
+Defined in: [combat/misc-rules.ts:715](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L715)
 
 Classify a missile attack's distance into a range band and report the
 penalty owed, per DCC core rulebook p. 96.
@@ -4311,7 +4325,7 @@ The range band and the penalty owed
 function getGrappleSizeBonus(attackerSize: number, defenderSize: number): number;
 ```
 
-Defined in: [combat/misc-rules.ts:748](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L748)
+Defined in: [combat/misc-rules.ts:749](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L749)
 
 Size bonus to a grapple attacker's roll (core rulebook p. 96): +4 at twice
 the defender's size, doubling with each further multiple.
@@ -4337,7 +4351,7 @@ Bonus to attacker's grapple check (0 below twice the size)
 function getGrappleModifier(participant: GrappleParticipant): number;
 ```
 
-Defined in: [combat/misc-rules.ts:760](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L760)
+Defined in: [combat/misc-rules.ts:761](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L761)
 
 Get the grapple modifier for a participant
 
@@ -4365,7 +4379,7 @@ function resolveGrapple(
 ): GrappleResult;
 ```
 
-Defined in: [combat/misc-rules.ts:814](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L814)
+Defined in: [combat/misc-rules.ts:815](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L815)
 
 Resolve a grapple attempt as opposed attack rolls (core rulebook p. 96).
 
@@ -4397,7 +4411,7 @@ Grapple result
 function checkArmorRecovery(checkHumanSized?: boolean, roller?: DiceRoller): ArmorRecoveryResult;
 ```
 
-Defined in: [combat/misc-rules.ts:848](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L848)
+Defined in: [combat/misc-rules.ts:849](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L849)
 
 Check whether armor salvaged from a defeated enemy is usable
 
@@ -4422,7 +4436,7 @@ Armor recovery result
 function checkMissileRecovery(numMissiles: number, roller?: DiceRoller): MissileRecoveryResult;
 ```
 
-Defined in: [combat/misc-rules.ts:887](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L887)
+Defined in: [combat/misc-rules.ts:888](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L888)
 
 Check recovery of missile weapons
 
@@ -4447,7 +4461,7 @@ Missile recovery result
 function canDealSubdualDamage(weaponName: string): boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:947](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L947)
+Defined in: [combat/misc-rules.ts:948](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L948)
 
 Check if a weapon can deal subdual damage
 
@@ -4475,7 +4489,7 @@ function rollSubdualDamage(
 ): SubdualDamageResult;
 ```
 
-Defined in: [combat/misc-rules.ts:960](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L960)
+Defined in: [combat/misc-rules.ts:961](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L961)
 
 Calculate subdual damage (one die step lower)
 
@@ -4501,7 +4515,7 @@ Subdual damage result
 function rollUnarmedDamage(strengthMod: number, roller?: DiceRoller): SubdualDamageResult;
 ```
 
-Defined in: [combat/misc-rules.ts:991](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L991)
+Defined in: [combat/misc-rules.ts:992](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L992)
 
 Roll unarmed combat damage (always subdual)
 
@@ -4530,7 +4544,7 @@ function checkMeleeAgainstGrappled(
 ): FiringIntoMeleeResult;
 ```
 
-Defined in: [combat/misc-rules.ts:1023](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1023)
+Defined in: [combat/misc-rules.ts:1024](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1024)
 
 Check if a missed melee attack against a grappled creature hits the grappler
 
@@ -4560,12 +4574,14 @@ function processWithdrawal(
 ): WithdrawalResult;
 ```
 
-Defined in: [combat/misc-rules.ts:1123](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1123)
+Defined in: [combat/misc-rules.ts:1129](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1129)
 
 Process a withdrawal from melee combat
 
 When a character withdraws from an active melee, all engaged opponents
-receive a single free attack against them.
+receive a single free attack against them (core rulebook p. 95). It is an
+ordinary attack roll, so a natural 1 misses and the die's natural maximum
+hits whatever the AC.
 
 #### Parameters
 
@@ -4589,7 +4605,7 @@ Withdrawal result with all attack of opportunity results
 function isEngagedInMelee(numAdjacentEnemies: number): boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1174](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1174)
+Defined in: [combat/misc-rules.ts:1180](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1180)
 
 Check if a character is engaged in melee (for UI purposes)
 
@@ -4613,7 +4629,7 @@ Whether the character is engaged
 function formatWithdrawalResult(result: WithdrawalResult): string;
 ```
 
-Defined in: [combat/misc-rules.ts:1181](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1181)
+Defined in: [combat/misc-rules.ts:1187](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1187)
 
 Format withdrawal result for display
 
@@ -4645,7 +4661,7 @@ function createMountState(
 ): MountState;
 ```
 
-Defined in: [combat/misc-rules.ts:1303](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1303)
+Defined in: [combat/misc-rules.ts:1309](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1309)
 
 Create initial mount state
 
@@ -4676,7 +4692,7 @@ Mount state
 function getMountedCombatBonuses(isCharging?: boolean, hasLanceOrSpear?: boolean): MountedCombatBonuses;
 ```
 
-Defined in: [combat/misc-rules.ts:1347](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1347)
+Defined in: [combat/misc-rules.ts:1353](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1353)
 
 Get mounted combat bonuses
 
@@ -4701,7 +4717,7 @@ Combat bonuses
 function getMountedInitiativeModifier(riderInitMod: number, mountInitMod: number): number;
 ```
 
-Defined in: [combat/misc-rules.ts:1367](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1367)
+Defined in: [combat/misc-rules.ts:1373](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1373)
 
 Calculate mounted initiative modifier
 
@@ -4731,7 +4747,7 @@ function checkHorseSpooked(mount: MountState, damageDealt: number): {
 };
 ```
 
-Defined in: [combat/misc-rules.ts:1384](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1384)
+Defined in: [combat/misc-rules.ts:1390](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1390)
 
 Check if a horse is spooked by damage
 
@@ -4758,8 +4774,8 @@ Spook check result and updated mount state
 
 | Name | Type | Defined in |
 | ------ | ------ | ------ |
-| `result` | [`HorseSpookedResult`](#horsespookedresult) | [combat/misc-rules.ts:1387](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1387) |
-| `newState` | [`MountState`](#mountstate) | [combat/misc-rules.ts:1387](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1387) |
+| `result` | [`HorseSpookedResult`](#horsespookedresult) | [combat/misc-rules.ts:1393](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1393) |
+| `newState` | [`MountState`](#mountstate) | [combat/misc-rules.ts:1393](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1393) |
 
 ***
 
@@ -4769,7 +4785,7 @@ Spook check result and updated mount state
 function checkHorseAttackSpook(mount: MountState): HorseSpookedResult;
 ```
 
-Defined in: [combat/misc-rules.ts:1455](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1455)
+Defined in: [combat/misc-rules.ts:1461](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1461)
 
 Check if a horse is spooked by an untrained horse attacking
 
@@ -4799,7 +4815,7 @@ function makeStayMountedCheck(
 ): StayMountedResult;
 ```
 
-Defined in: [combat/misc-rules.ts:1481](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1481)
+Defined in: [combat/misc-rules.ts:1487](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1487)
 
 Make a stay mounted check
 
@@ -4827,7 +4843,7 @@ Stay mounted result
 function isLanceOrSpear(weaponName: string): boolean;
 ```
 
-Defined in: [combat/misc-rules.ts:1518](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1518)
+Defined in: [combat/misc-rules.ts:1524](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1524)
 
 Check if a weapon is a lance or spear (for mounted charge damage)
 
@@ -4851,7 +4867,7 @@ Whether it's a lance or spear
 function getMountedChargeDamageMultiplier(isCharging: boolean, weaponName: string): number;
 ```
 
-Defined in: [combat/misc-rules.ts:1530](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1530)
+Defined in: [combat/misc-rules.ts:1536](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1536)
 
 Calculate mounted charge damage multiplier
 
@@ -4876,7 +4892,7 @@ Damage multiplier (2 for lance/spear charge, 1 otherwise)
 function formatStayMountedResult(result: StayMountedResult): string;
 ```
 
-Defined in: [combat/misc-rules.ts:1543](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1543)
+Defined in: [combat/misc-rules.ts:1549](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1549)
 
 Format stay mounted result for display
 
@@ -4898,7 +4914,7 @@ Format stay mounted result for display
 function formatMountedBonuses(bonuses: MountedCombatBonuses): string;
 ```
 
-Defined in: [combat/misc-rules.ts:1555](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1555)
+Defined in: [combat/misc-rules.ts:1561](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1561)
 
 Format mounted combat bonuses for display
 
@@ -4920,7 +4936,7 @@ Format mounted combat bonuses for display
 function formatFallingDamage(result: FallingDamageResult): string;
 ```
 
-Defined in: [combat/misc-rules.ts:1575](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1575)
+Defined in: [combat/misc-rules.ts:1581](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1581)
 
 Format falling damage result for display
 
@@ -4946,7 +4962,7 @@ function formatGrappleResult(
 ): string;
 ```
 
-Defined in: [combat/misc-rules.ts:1593](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1593)
+Defined in: [combat/misc-rules.ts:1599](https://github.com/moonloch/dcc-core-lib/blob/main/src/combat/misc-rules.ts#L1599)
 
 Format grapple result for display
 

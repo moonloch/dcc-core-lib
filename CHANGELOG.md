@@ -39,6 +39,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   (foundryvtt-dcc/dcc#973)
 - **A charge needs a full half of the speed (p. 96).** An odd half was rounded
   down, so 12' was enough at speed 25.
+- **Withdrawal attacks are ordinary attack rolls (p. 95).** A natural 1 misses
+  and the die's natural maximum hits. `WithdrawalOpponent` takes an optional
+  `actionDie` (default `d20`). (foundryvtt-dcc/dcc#973)
+- **Putting out a fire avoids that round's damage (p. 96, Table 3-4).**
+  `processFireRound` rolls the Reflex save before the damage, and rolls no
+  damage when the save succeeds. (foundryvtt-dcc/dcc#973)
 
 ## [0.17.0] - 2026-12-14
 

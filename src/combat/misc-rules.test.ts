@@ -192,10 +192,10 @@ describe("Catching Fire", () => {
 
     it("should allow extinguishing with successful Reflex save", () => {
       const state = createOnFireState();
-      const roller = createSequenceRoller([3, 12]); // 3 damage, then 12 reflex roll
+      const roller = createSequenceRoller([12]); // 12 reflex roll, no damage roll
       const result = processFireRound(state, true, 0, roller);
 
-      expect(result.damage).toBe(3);
+      expect(result.damage).toBe(0);
       expect(result.attemptedExtinguish).toBe(true);
       expect(result.reflexRoll).toBe(12);
       expect(result.extinguished).toBe(true);
@@ -204,9 +204,10 @@ describe("Catching Fire", () => {
 
     it("should fail to extinguish with low roll", () => {
       const state = createOnFireState();
-      const roller = createSequenceRoller([4, 5]); // 4 damage, then 5 reflex roll
+      const roller = createSequenceRoller([5, 4]); // 5 reflex roll, then 4 damage
       const result = processFireRound(state, true, 2, roller);
 
+      expect(result.damage).toBe(4);
       expect(result.attemptedExtinguish).toBe(true);
       expect(result.reflexRoll).toBe(5);
       expect(result.extinguished).toBe(false); // 5 + 2 = 7 < DC 10
@@ -215,7 +216,7 @@ describe("Catching Fire", () => {
 
     it("should respect custom extinguish DC", () => {
       const state = createOnFireState({ extinguishDC: 15 });
-      const roller = createSequenceRoller([2, 12]); // 2 damage, 12 reflex
+      const roller = createSequenceRoller([12, 2]); // 12 reflex, 2 damage
       const result = processFireRound(state, true, 2, roller);
 
       expect(result.extinguished).toBe(false); // 12 + 2 = 14 < DC 15
@@ -821,6 +822,19 @@ describe("Withdrawal", () => {
       expect(result.attacks[1]?.hit).toBe(false); // 8 + 2 = 10 < 14
     });
 
+    it("should miss on a natural 1 and hit on the die's natural maximum", () => {
+      const opponents = [
+        { name: "Giant", actionDie: "d24" as const, attackBonus: 20, damageDie: "1d6", strengthMod: 0 },
+        { name: "Rat", actionDie: "d16" as const, attackBonus: 0, damageDie: "1d3", strengthMod: 0 },
+      ];
+      const roller = createSequenceRoller([1, 16, 2]); // 1 misses at +20; 16 on d16 hits; damage: 2
+
+      const result = processWithdrawal(20, opponents, roller);
+
+      expect(result.attacks.map(attack => attack.hit)).toEqual([false, true]);
+      expect(result.totalDamage).toBe(2);
+    });
+
     it("should calculate total damage from all hits", () => {
       const opponents = [
         { name: "Orc 1", attackBonus: 3, damageDie: "1d8", strengthMod: 2 },
@@ -1206,14 +1220,14 @@ describe("Integration: Combat Scenarios", () => {
     expect(round1.newState).toBeDefined();
 
     // Round 2: Stop, drop, roll - fails
-    const roller2 = createSequenceRoller([4, 10]); // 4 damage, 10 + 2 = 12 < DC 15
+    const roller2 = createSequenceRoller([10, 4]); // 10 + 2 = 12 < DC 15, then 4 damage
     const round2 = round1.newState ? processFireRound(round1.newState, true, 2, roller2) : undefined;
     expect(round2).toBeDefined();
     expect(round2?.extinguished).toBe(false);
     expect(round2?.newState).toBeDefined();
 
     // Round 3: Stop, drop, roll - succeeds
-    const roller3 = createSequenceRoller([3, 15]); // 3 damage, 15 + 2 = 17 >= DC 15
+    const roller3 = createSequenceRoller([15]); // 15 + 2 = 17 >= DC 15, no damage
     const round3 = round2?.newState ? processFireRound(round2.newState, true, 2, roller3) : undefined;
     expect(round3?.extinguished).toBe(true);
   });
